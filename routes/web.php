@@ -12,6 +12,7 @@ use App\Http\Controllers\MascotStyleController;
 use App\Http\Controllers\MockExamAttemptController;
 use App\Http\Controllers\MockExamController;
 use App\Http\Controllers\OnboardingController;
+use App\Http\Controllers\PayrollLabController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\StudyController;
 use Illuminate\Support\Facades\Route;
@@ -36,6 +37,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('onboarding', [OnboardingController::class, 'update'])->name('onboarding.update');
 
     Route::get('learn', [LearnController::class, 'index'])->name('learn');
+    Route::get('learn/payroll/{exercise?}', [PayrollLabController::class, 'show'])->name('payroll.show');
+    Route::post('learn/payroll/{exercise}', [PayrollLabController::class, 'grade'])->middleware('throttle:30,1')->name('payroll.grade');
     Route::get('study/{module:slug}', [StudyController::class, 'show'])->block(10, 10)->name('study.show');
     Route::post('study/{module:slug}/support', [StudyController::class, 'support'])->middleware('throttle:60,1')->block(10, 10)->name('study.support');
     Route::post('study/{module:slug}/complete', [StudyController::class, 'complete'])->middleware('throttle:20,1')->block(10, 10)->name('study.complete');

@@ -1,0 +1,568 @@
+﻿id,topic,chapter,basis,pdf_no,match,objectives,tier,role,mock,position,points,kind,demand,structured,mock_scope,action,status
+q-0001,labor.childcare-care,16,設問一致,775,設問と四肢,official-04,reinforcement,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0002,labor.conditions-rules,16,設問一致,751,設問と四肢,official-21,core,recall,mogi-3,16,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0003,labor.conditions-rules,16,設問一致,752,設問と四肢,official-21,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0004,labor.conditions-rules,16,設問一致,753,設問のみ,official-21,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0005,rules.work-rules,16,設問一致,754,設問と四肢,official-21,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0006,labor.conditions-rules,16,設問一致,755,設問と四肢,official-21,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0007,labor.conditions-rules,16,設問一致,756,設問と四肢,official-21,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0008,labor.conditions-rules,16,論点仮置き,,なし,official-21,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0009,labor.conditions-rules,16,設問一致,758,設問と四肢,official-21,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0010,labor.contract,16,設問一致,768,設問と四肢,official-22,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0011,labor.contract,16,設問一致,769,設問と四肢,official-22,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0012,labor.contract,16,設問一致,770,設問と四肢,official-22,reinforcement,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0013,labor.contract,16,設問一致,771,設問と四肢,official-22,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0014,labor.part-time,16,設問一致,772,設問と四肢,official-22,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0015,labor.part-time,16,設問一致,773,設問と四肢,official-22,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0016,labor.part-time,16,設問一致,774,設問と四肢,official-22,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0017,labor.termination-compensation,16,論点仮置き,,なし,official-21,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0018,labor.termination-compensation,16,設問一致,760,設問と四肢,official-21,reinforcement,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0019,labor.termination-compensation,16,設問一致,761,設問と四肢,official-21,reinforcement,misconception,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0020,labor.termination-compensation,16,設問一致,762,設問と四肢,official-21,reinforcement,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0021,labor.termination-compensation,16,設問一致,763,設問と四肢,official-21,reinforcement,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0022,labor.termination-compensation,16,設問一致,764,設問と四肢,official-21,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0023,labor.termination-compensation,16,設問一致,765,設問と四肢,official-21,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0024,labor.termination-compensation,16,設問一致,766,設問と四肢,official-21,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0025,labor.termination-compensation,16,設問一致,767,設問と四肢,official-21,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0026,rules.labor-contract,16,論点仮置き,,なし,official-22,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0027,rules.labor-contract,16,論点仮置き,,なし,official-22,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0029,rules.work-rules,16,論点仮置き,,なし,official-21,core,application,mogi-1,1,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0030,wage.deductions,1,論点仮置き,,なし,official-09,core,recall,mogi-1,6,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0031,wage.deductions,1,論点仮置き,,なし,official-09,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0032,wage.payment-principles,1,論点仮置き,,なし,official-20,core,recall,mogi-1,11,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0033,wage.payment-principles,1,論点仮置き,,なし,official-20,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0034,attendance.break-minimum,3,論点仮置き,,なし,official-01 official-02,core,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0035,attendance.break-minimum,3,論点仮置き,,なし,official-01 official-02,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0036,attendance.statutory-holiday,3,論点仮置き,,なし,official-01 official-02,core,application,mogi-1,16,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0037,attendance.statutory-holiday,3,論点仮置き,,なし,official-01 official-02,core,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0038,attendance.statutory-hours,3,論点仮置き,,なし,official-01 official-02,core,recall,mogi-1,20,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0039,attendance.statutory-hours,3,論点仮置き,,なし,official-01 official-02,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0041,labor.breaks,3,論点仮置き,,なし,official-02,core,application,mogi-1,23,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0042,labor.breaks,3,設問一致,108,設問と四肢,official-02,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0043,labor.breaks,3,設問一致,109,設問と四肢,official-02,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0046,labor.breaks,4,設問一致,156,設問と四肢,official-02,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0047,labor.childcare-care,16,論点仮置き,,なし,official-04,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0048,labor.childcare-care,16,設問一致,777,設問と四肢,official-04,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0049,labor.childcare-care,16,設問一致,778,設問と四肢,official-04,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0050,labor.childcare-care,16,論点仮置き,,なし,official-04,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0051,labor.childcare-care,16,設問一致,780,設問と四肢,official-04,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0052,labor.childcare-care,16,設問一致,781,設問と四肢,official-04,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0053,labor.childcare-care,16,論点仮置き,,なし,official-04,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0054,labor.childcare-care,16,設問一致,783,設問と四肢,official-04,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0055,labor.deemed-hours,3,設問一致,133,設問と四肢,official-02,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0056,labor.deemed-hours,4,論点仮置き,,なし,official-02,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0057,labor.deemed-hours,4,論点仮置き,,なし,official-02,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0059,labor.discretionary,3,設問一致,136,設問と四肢,official-02,reinforcement,workflow,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0060,labor.discretionary,3,設問一致,137,設問と四肢,official-02,core,workflow,mogi-1,26,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0061,labor.discretionary,3,設問一致,138,設問と四肢,official-02,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0062,labor.discretionary,4,設問一致,180,設問と四肢,official-02,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0063,labor.flex,3,設問一致,130,設問と四肢,official-02,core,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0064,labor.flex,4,設問一致,175,設問と四肢,official-02,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0066,labor.flex,4,設問一致,177,設問と四肢,official-02,core,recall,mogi-1,29,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0067,labor.flex,4,設問一致,178,設問と四肢,official-02,core,boundary,mogi-2,1,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0068,labor.holidays,3,論点仮置き,,なし,official-02,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0069,labor.holidays,3,設問一致,112,設問と四肢,official-02,core,recall,mogi-1,32,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0070,labor.holidays,3,設問一致,113,設問と四肢,official-02,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0071,labor.holidays,3,論点仮置き,,なし,official-02,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0072,labor.holidays,3,論点仮置き,,なし,official-02,core,application,mogi-2,6,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0073,labor.holidays,4,設問一致,158,設問と四肢,official-02,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0075,labor.holidays,4,設問一致,160,設問と四肢,official-02,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0076,labor.hours,3,設問一致,102,設問と四肢,official-02,core,recall,mogi-2,11,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0077,labor.hours,3,設問一致,103,設問と四肢,official-02,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0078,labor.hours,3,設問一致,104,設問と四肢,official-02,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0079,labor.hours,3,論点仮置き,,なし,official-02,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0080,labor.hours,4,設問一致,151,設問と四肢,official-02,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0084,labor.leave-grant,4,論点仮置き,,なし,official-03,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0085,labor.leave-grant,3,設問一致,141,設問と四肢,official-03,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0086,labor.leave-grant,3,設問一致,142,設問と四肢,official-03,core,boundary,mogi-2,16,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0088,labor.leave-grant,4,論点仮置き,,なし,official-03,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0089,labor.leave-grant,4,論点仮置き,,なし,official-03,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0091,labor.leave-grant,4,論点仮置き,,なし,official-03,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0092,labor.leave-grant,4,設問一致,186,設問と四肢,official-03,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0093,labor.leave-grant,4,設問一致,187,設問と四肢,official-03,core,recall,mogi-3,1,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0094,labor.leave-use,4,論点仮置き,,なし,official-03,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0095,labor.leave-use,3,設問一致,145,設問と四肢,official-03,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0096,labor.leave-use,3,設問一致,146,設問のみ,official-03,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0097,labor.leave-use,4,論点仮置き,,なし,official-03,core,application,mogi-2,24,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0098,labor.leave-use,3,設問一致,148,設問と四肢,official-03,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0099,labor.leave-use,3,設問一致,149,設問と四肢,official-03,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0101,labor.leave-use,4,論点仮置き,,なし,official-03,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0103,labor.leave-use,4,設問一致,192,設問と四肢,official-03,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0104,labor.leave-use,4,設問一致,193,設問と四肢,official-03,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0105,labor.leave-use,4,設問一致,194,設問と四肢,official-03,core,workflow,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0107,labor.leave-use,4,設問一致,196,設問と四肢,official-03,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0109,labor.leave-use,4,設問一致,198,設問と四肢,official-03,reinforcement,workflow,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0110,labor.leave-use,4,設問一致,199,設問と四肢,official-03,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0111,labor.leave-use,4,設問一致,200,設問と四肢,official-03,reinforcement,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0112,labor.maternity,16,設問一致,784,設問と四肢,official-04,core,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0113,labor.maternity,16,設問一致,785,設問のみ,official-04,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0114,labor.overtime-agreement,3,論点仮置き,,なし,official-02,core,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0115,labor.overtime-agreement,3,設問一致,117,設問と四肢,official-02,core,workflow,mogi-2,27,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0116,labor.overtime-agreement,3,論点仮置き,,なし,official-02,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0117,labor.overtime-agreement,3,設問一致,119,設問と四肢,official-02,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0118,labor.overtime-agreement,3,論点仮置き,,なし,official-02,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0119,labor.overtime-agreement,3,論点仮置き,,なし,official-02,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0120,labor.overtime-agreement,3,論点仮置き,,なし,official-02,core,application,mogi-3,11,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0121,labor.overtime-agreement,3,論点仮置き,,なし,official-02,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0122,labor.overtime-agreement,3,論点仮置き,,なし,official-02,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0127,labor.overtime-agreement,3,論点仮置き,,なし,official-02,core,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0129,labor.overtime-agreement,3,論点仮置き,,なし,official-02,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0130,labor.supervisor,4,設問一致,168,設問と四肢,official-02,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0131,labor.supervisor,3,論点仮置き,,なし,official-02,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0132,labor.variable-hours,4,論点仮置き,,なし,official-02,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0133,labor.variable-hours,3,設問一致,126,設問と四肢,official-02,reinforcement,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0134,labor.variable-hours,4,論点仮置き,,なし,official-02,core,application,mogi-2,21,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0135,labor.variable-hours,4,論点仮置き,,なし,official-02,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0138,labor.variable-hours,4,設問一致,171,設問と四肢,official-02,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0139,labor.variable-hours,4,設問一致,172,設問と四肢,official-02,core,workflow,mogi-3,6,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0140,labor.variable-hours,4,論点仮置き,,なし,official-02,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0141,labor.variable-hours,4,設問一致,174,設問と四肢,official-02,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0142,leave.five-day-duty,4,論点仮置き,,なし,official-03,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0143,leave.five-day-duty,4,論点仮置き,,なし,official-03,core,application,mogi-2,30,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0144,leave.initial-grant,4,論点仮置き,,なし,official-03,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0145,leave.initial-grant,4,論点仮置き,,なし,official-03,core,boundary,mogi-2,33,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0147,premium.base,5,設問一致,223,設問と四肢,official-06,core,misconception,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0148,premium.base,5,設問一致,224,設問と四肢,official-06,core,misconception,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0149,premium.base,5,設問一致,225,設問と四肢,official-06,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0150,premium.base,5,設問一致,226,設問と四肢,official-06,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0151,premium.base,5,設問一致,227,設問と四肢,official-06,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0152,premium.base,5,設問一致,228,設問と四肢,official-06,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0153,premium.base,5,設問一致,229,設問と四肢,official-06,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0154,premium.base,5,設問一致,230,設問と四肢,official-06,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0155,premium.base,5,設問一致,231,設問と四肢,official-06,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0158,premium.base,5,設問一致,235,設問と四肢,official-06,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0159,premium.base,5,設問一致,236,設問と四肢,official-06,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0160,premium.base,5,論点仮置き,,なし,official-06,core,calculation,mogi-1,37,6,計算,金額算出,1,部分計算,根拠と技能を再確認,再設計未承認
+q-0161,premium.base,5,論点仮置き,,なし,official-06,core,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0162,premium.base,5,論点仮置き,,なし,official-06,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0172,premium.base,5,論点仮置き,,なし,official-06,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0173,premium.base,6,設問一致,289,設問と四肢,official-06,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0175,premium.base,5,論点仮置き,,なし,official-06,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0176,premium.calculation-base,5,論点仮置き,,なし,official-06,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0177,premium.calculation-base,5,論点仮置き,,なし,official-06,core,application,mogi-3,20,2,知識,金額算出,0,,知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0178,premium.holiday-deep-night,6,論点仮置き,,なし,official-06,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0179,premium.holiday-deep-night,6,論点仮置き,,なし,official-06,core,application,mogi-3,23,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0180,premium.over-60-hours,6,論点仮置き,,なし,official-06,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0181,premium.over-60-hours,6,論点仮置き,,なし,official-06,core,boundary,mogi-3,26,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0182,premium.overtime-deep-night,6,論点仮置き,,なし,official-06,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0183,premium.overtime-deep-night,6,論点仮置き,,なし,official-06,core,application,mogi-3,29,2,知識,金額算出,0,,知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0184,premium.rates,5,論点仮置き,,なし,official-06,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0185,premium.rates,5,論点仮置き,,なし,official-06,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0186,premium.rates,5,論点仮置き,,なし,official-06,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0190,premium.rates,5,設問一致,209,設問と四肢,official-06,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0191,premium.rates,5,論点仮置き,,なし,official-06,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0192,premium.rates,5,論点仮置き,,なし,official-06,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0193,premium.rates,5,論点仮置き,,なし,official-06,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0196,premium.rates,5,論点仮置き,,なし,official-06,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0197,premium.rates,5,論点仮置き,,なし,official-06,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0209,premium.rates,6,設問一致,261,設問と四肢,official-06,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0210,premium.rates,5,論点仮置き,,なし,official-06,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0211,premium.rates,5,論点仮置き,,なし,official-06,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0217,premium.rates,6,設問一致,270,設問と四肢,official-06,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0218,premium.rates,6,設問一致,271,設問と四肢,official-06,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0223,premium.rounding,5,設問一致,239,設問と四肢,official-06,reinforcement,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0224,premium.rounding,6,論点仮置き,,なし,official-06,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0227,premium.time-unit,5,論点仮置き,,なし,official-06,core,calculation,mogi-1,39,6,計算,金額算出,1,部分計算,根拠と技能を再確認,再設計未承認
+q-0228,premium.rounding,6,論点仮置き,,なし,official-06,core,calculation,mogi-2,37,6,計算,金額算出,1,部分計算,根拠と技能を再確認,再設計未承認
+q-0229,premium.rounding,6,論点仮置き,,なし,official-06,core,calculation,mogi-3,37,6,計算,金額算出,1,部分計算,根拠と技能を再確認,再設計未承認
+q-0230,premium.rounding,6,設問一致,293,設問と四肢,official-06,reinforcement,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0232,premium.rounding,6,設問一致,295,設問と四肢,official-06,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0233,premium.time-unit,5,論点仮置き,,なし,official-06,core,calculation,mogi-2,39,6,計算,金額算出,1,部分計算,根拠と技能を再確認,再設計未承認
+q-0236,premium.time-unit,5,論点仮置き,,なし,official-06,core,calculation,,,,計算,金額算出,0,,計算パラメータ整備,再設計未承認
+q-0237,wage.absence-proration,6,論点仮置き,,なし,official-07,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0238,wage.absence-proration,5,設問一致,246,設問と四肢,official-07,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0239,wage.absence-proration,5,設問一致,247,設問と四肢,official-07,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0240,wage.absence-proration,6,論点仮置き,,なし,official-07,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0241,wage.absence-proration,6,論点仮置き,,なし,official-07,reinforcement,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0242,wage.absence-proration,6,論点仮置き,,なし,official-07,reinforcement,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0243,wage.absence-proration,6,設問一致,296,設問と四肢,official-07,core,application,,,,知識,金額算出,0,,出典・利用条件確認と独自作問／知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0245,wage.absence-proration,6,設問一致,298,設問と四肢,official-07,reinforcement,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0246,wage.absence-proration,6,論点仮置き,,なし,official-07,core,calculation,mogi-3,39,6,計算,金額算出,1,複数段階,根拠と技能を再確認,再設計未承認
+q-0248,commute.car-distance-limit,12,論点仮置き,,なし,official-08,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0249,commute.car-distance-limit,12,論点仮置き,,なし,official-08,core,application,mogi-1,3,2,知識,金額算出,0,,知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0250,commute.car-under-2km,12,論点仮置き,,なし,official-08,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0251,commute.car-under-2km,12,論点仮置き,,なし,official-08,core,application,mogi-1,8,2,知識,金額算出,0,,知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0252,commute.public-transport-limit,12,論点仮置き,,なし,official-08,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0253,commute.public-transport-limit,12,論点仮置き,,なし,official-08,core,application,mogi-1,13,2,知識,金額算出,0,,知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0254,commute.tax-vs-social-insurance,14,論点仮置き,,なし,official-08,core,misconception,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0255,commute.tax-vs-social-insurance,14,論点仮置き,,なし,official-08,core,application,mogi-1,18,2,知識,金額算出,0,,知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0256,payroll.absence-vs-disciplinary-reduction,6,論点仮置き,,なし,official-07,core,misconception,mogi-1,22,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0257,payroll.absence-vs-disciplinary-reduction,6,論点仮置き,,なし,official-07,core,application,mogi-3,22,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0258,payroll.annual-workflow,1,論点仮置き,,なし,,core,workflow,mogi-3,25,2,知識,知識・判断,0,,公開項目との対応確認,再設計未承認
+q-0259,payroll.annual-workflow,1,論点仮置き,,なし,,core,recall,mogi-1,25,2,知識,知識・判断,0,,公開項目との対応確認,再設計未承認
+q-0260,payroll.annual-workflow,1,設問一致,3,設問と四肢,,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問／公開項目との対応確認,再設計未承認
+q-0261,payroll.mynumber-handling,16,論点仮置き,,なし,official-23,core,recall,mogi-1,28,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0262,payroll.mynumber-handling,16,論点仮置き,,なし,official-23,core,workflow,mogi-3,28,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0263,payroll.pay-cycle,1,論点仮置き,,なし,,core,application,mogi-3,31,2,知識,知識・判断,0,,公開項目との対応確認,再設計未承認
+q-0264,payroll.pay-cycle,1,論点仮置き,,なし,,core,application,mogi-1,31,2,知識,知識・判断,0,,公開項目との対応確認,再設計未承認
+q-0265,payroll.pay-cycle,1,設問一致,13,設問と四肢,,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問／公開項目との対応確認,再設計未承認
+q-0266,payroll.payslip,1,論点仮置き,,なし,official-01 official-05,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0267,payroll.payslip,1,論点仮置き,,なし,official-01 official-05,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0268,payroll.payslip,1,論点仮置き,,なし,official-01 official-05,core,recall,mogi-1,34,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0269,payroll.payslip,1,論点仮置き,,なし,official-01 official-05,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0270,payroll.workflow,1,論点仮置き,,なし,official-01,core,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0271,payroll.workflow,1,論点仮置き,,なし,official-01,core,application,mogi-2,3,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0272,payroll.workflow,1,論点仮置き,,なし,official-01,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0274,payroll.workflow,2,設問一致,56,設問と四肢,official-01,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0275,payroll.workflow,1,論点仮置き,,なし,official-01,core,application,mogi-3,3,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0276,wage.average,2,論点仮置き,,なし,official-21,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0278,wage.average,2,論点仮置き,,なし,official-21,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0279,wage.average,2,論点仮置き,,なし,official-21,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0280,wage.average,2,論点仮置き,,なし,official-21,core,boundary,mogi-2,13,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0281,wage.average,2,設問一致,83,設問と四肢,official-21,reinforcement,misconception,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0282,wage.average,2,設問一致,84,設問と四肢,official-21,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0283,wage.average,2,論点仮置き,,なし,official-21,reinforcement,calculation,,,,知識,金額算出,0,,知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0284,wage.average-leave-allowance,2,論点仮置き,,なし,official-21,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0285,wage.average,2,論点仮置き,,なし,official-21,core,application,mogi-3,13,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0288,wage.average-leave-allowance,2,論点仮置き,,なし,official-21,core,application,mogi-2,23,2,知識,金額算出,0,,知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0289,wage.definition,2,論点仮置き,,なし,official-05,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0291,wage.definition,1,設問一致,17,設問と四肢,official-05,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0292,wage.definition,2,論点仮置き,,なし,official-05,core,application,mogi-2,26,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0294,wage.definition,1,設問一致,20,設問のみ,official-05,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0295,wage.definition,2,設問一致,58,設問と四肢,official-05,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0297,wage.definition,2,設問一致,60,設問のみ,official-05,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0298,wage.definition,2,設問一致,61,設問と四肢,official-05,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0299,wage.definition,2,設問一致,62,設問と四肢,official-05,core,misconception,mogi-3,18,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0300,wage.definition,2,設問一致,63,設問と四肢,official-05,reinforcement,misconception,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0302,wage.digital,1,論点仮置き,,なし,official-20,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0303,wage.digital,1,論点仮置き,,なし,official-20,core,recall,mogi-2,32,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0304,wage.digital,1,設問一致,43,設問のみ,official-20,core,workflow,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0305,wage.digital,1,設問一致,44,設問と四肢,official-20,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0307,wage.minimum,2,設問一致,88,設問と四肢,official-20,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0308,wage.minimum,2,設問一致,89,設問と四肢,official-20,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0309,wage.minimum,2,設問一致,90,設問と四肢,official-20,reinforcement,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0310,wage.payment-deductions,1,設問一致,21,設問と四肢,official-09 official-20,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0311,wage.payment-deductions,1,設問一致,22,設問と四肢,official-09 official-20,core,recall,mogi-2,8,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0312,wage.payment-deductions,1,論点仮置き,,なし,official-09 official-20,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0315,wage.payment-deductions,1,設問一致,26,設問のみ,official-09 official-20,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0316,wage.payment-deductions,1,設問一致,27,設問と四肢,official-09 official-20,core,recall,mogi-3,8,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0317,wage.payment-deductions,1,論点仮置き,,なし,official-09 official-20,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0319,wage.payment-deductions,1,論点仮置き,,なし,official-09 official-20,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0322,wage.payment-deductions,1,論点仮置き,,なし,official-09 official-20,reinforcement,misconception,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0323,wage.payment-deductions,1,論点仮置き,,なし,official-09 official-20,core,misconception,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0324,wage.payment-deductions,2,設問一致,68,設問と四肢,official-09 official-20,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0325,wage.payment-deductions,2,設問一致,69,設問と四肢,official-09 official-20,reinforcement,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0326,wage.payment-deductions,2,設問一致,70,設問と四肢,official-09 official-20,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0330,wage.payment-deductions,2,設問一致,74,設問と四肢,official-09 official-20,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0332,wage.payment-deductions,1,論点仮置き,,なし,official-09 official-20,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0333,wage.payment-deductions,1,論点仮置き,,なし,official-09 official-20,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0334,wage.piecework,2,設問一致,96,設問と四肢,official-05,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0335,wage.records,2,論点仮置き,,なし,official-21,core,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0336,wage.records,2,設問一致,91,設問と四肢,official-21,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0337,wage.records,2,論点仮置き,,なし,official-21,core,recall,mogi-2,18,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0338,wage.records,2,論点仮置き,,なし,official-21,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0339,wage.records,2,論点仮置き,,なし,official-21,core,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0340,wage.rounding,2,論点仮置き,,なし,official-20,core,application,mogi-2,29,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0341,wage.rounding,2,論点仮置き,,なし,official-20,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0344,wage.schedule-emergency,1,設問一致,37,設問と四肢,official-20,core,application,mogi-3,33,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0347,wage.schedule-emergency,2,設問一致,95,設問と四肢,official-20,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0348,exam.scope,0,論点仮置き,,なし,,core,calculation,,,,知識,知識・判断,0,,公開項目との対応確認,再設計未承認
+q-0349,tax.dependents,12,論点仮置き,,なし,official-11,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0350,tax.dependents,12,論点仮置き,,なし,official-11,core,boundary,mogi-1,5,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0351,tax.dependents,12,論点仮置き,,なし,official-11,core,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0352,tax.dependents,12,論点仮置き,,なし,official-11,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0353,tax.dependents,12,論点仮置き,,なし,official-11,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0354,tax.dependents,12,論点仮置き,,なし,official-11,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0355,tax.dependents,12,論点仮置き,,なし,official-11,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0356,tax.dependents,12,設問一致,578,設問と四肢,official-11,reinforcement,workflow,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0357,tax.dependents,12,論点仮置き,,なし,official-11,reinforcement,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0358,tax.dependents,12,論点仮置き,,なし,official-11,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0359,tax.income-nontaxable,12,設問一致,551,設問と四肢,official-11,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0360,tax.income-nontaxable,12,設問一致,553,設問と四肢,official-11,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0361,tax.income-nontaxable,12,設問一致,554,設問と四肢,official-11,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0363,tax.income-nontaxable,12,設問一致,557,設問と四肢,official-11,core,recall,mogi-1,10,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0364,tax.resident,13,論点仮置き,,なし,official-12,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0366,tax.resident,12,設問一致,593,設問と四肢,official-12,reinforcement,workflow,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0368,tax.resident,13,論点仮置き,,なし,official-12,reinforcement,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0369,tax.resident,13,論点仮置き,,なし,official-12,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0370,tax.resident,13,論点仮置き,,なし,official-12,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0371,tax.resident,13,論点仮置き,,なし,official-12,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0372,tax.resident,12,設問一致,600,設問のみ,official-12,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0373,tax.withholding-table,12,設問一致,559,設問と四肢,official-11,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0374,tax.withholding-table,12,設問一致,560,設問と四肢,official-11,reinforcement,calculation,,,,知識,金額算出,0,,出典・利用条件確認と独自作問／知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0375,tax.withholding-table,12,論点仮置き,,なし,official-11,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0376,tax.withholding-table,12,論点仮置き,,なし,official-11,core,recall,mogi-1,15,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0377,tax.withholding-table,12,論点仮置き,,なし,official-11,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0378,tax.withholding-table,12,論点仮置き,,なし,official-11,reinforcement,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0380,tax.withholding-table,12,設問一致,569,設問と四肢,official-11,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0381,tax.withholding-table,12,論点仮置き,,なし,official-11,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0383,tax.withholding-table,12,論点仮置き,,なし,official-11,core,recall,mogi-2,5,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0384,tax.withholding-table,12,設問一致,583,設問と四肢,official-11,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0387,tax.withholding-table,12,論点仮置き,,なし,official-11,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0388,withholding.declaration-timing,12,論点仮置き,,なし,official-11,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0389,withholding.declaration-timing,12,論点仮置き,,なし,official-11,core,application,mogi-2,10,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0390,withholding.table-base,12,論点仮置き,,なし,official-11,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0391,withholding.table-base,12,論点仮置き,,なし,official-11,core,application,mogi-2,15,2,知識,金額算出,0,,知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0392,withholding.table-column,12,論点仮置き,,なし,official-11,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0393,withholding.table-column,12,論点仮置き,,なし,official-11,core,application,mogi-2,20,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0394,bonus.withholding-method,15,論点仮置き,,なし,official-19,core,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0396,exam.scope,0,論点仮置き,,なし,,core,recall,,,,知識,知識・判断,0,,公開項目との対応確認,再設計未承認
+q-0397,resident-tax.collection-period,13,論点仮置き,,なし,official-12,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0398,resident-tax.collection-period,13,論点仮置き,,なし,official-12,core,workflow,mogi-3,10,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0399,resident-tax.notified-amount,13,論点仮置き,,なし,official-12,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0400,resident-tax.notified-amount,13,論点仮置き,,なし,official-12,core,application,mogi-3,15,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0404,tax.income-nontaxable,12,論点仮置き,,なし,official-11,core,recall,mogi-3,19,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0406,tax.income-nontaxable,12,論点仮置き,,なし,official-11,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0408,tax.income-nontaxable,12,論点仮置き,,なし,official-11,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0409,tax.income-nontaxable,12,論点仮置き,,なし,official-11,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0411,tax.income-nontaxable,12,論点仮置き,,なし,official-11,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0412,tax.income-nontaxable,12,論点仮置き,,なし,official-11,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0413,tax.income-nontaxable,13,設問一致,635,設問のみ,official-11,core,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0419,tax.resident,13,論点仮置き,,なし,official-12,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0422,tax.resident,13,論点仮置き,,なし,official-12,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0424,tax.resident,13,論点仮置き,,なし,official-12,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0425,tax.resident,13,設問一致,612,設問と四肢,official-12,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0426,tax.resident,13,設問一致,613,設問と四肢,official-12,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0429,tax.resident,13,論点仮置き,,なし,official-12,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0430,tax.resident,13,論点仮置き,,なし,official-12,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0432,tax.resident,13,設問一致,619,設問と四肢,official-12,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0433,tax.resident,13,設問一致,620,設問と四肢,official-12,reinforcement,workflow,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0436,tax.resident,13,論点仮置き,,なし,official-12,reinforcement,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0437,tax.resident,13,論点仮置き,,なし,official-12,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0450,social.care,7,論点仮置き,,なし,official-24,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0451,social.health-benefits,7,論点仮置き,,なし,official-25,core,application,mogi-3,2,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0452,social.health-benefits,7,論点仮置き,,なし,official-25,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0453,social.health-benefits,7,論点仮置き,,なし,official-25,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0454,social.health-benefits,8,設問一致,398,設問と四肢,official-25,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0455,social.pension-insured-benefits,8,設問一致,399,設問と四肢,official-24 official-26,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0456,social.health-insurers,7,論点仮置き,,なし,official-24 official-25,core,recall,mogi-3,7,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0457,social.pension-grade-range,8,論点仮置き,,なし,official-13 official-26,core,recall,mogi-3,17,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0458,social.pension-grade-range,8,論点仮置き,,なし,official-13 official-26,core,application,mogi-1,2,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0459,social.pension-insured-benefits,7,論点仮置き,,なし,official-24 official-26,core,recall,mogi-3,21,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0460,social.health-insurers,7,論点仮置き,,なし,official-24 official-25,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0461,social.pension-insured-benefits,7,論点仮置き,,なし,official-24 official-26,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0462,social.regular-determination,10,論点仮置き,,なし,official-15,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0463,social.regular-determination,10,論点仮置き,,なし,official-15,core,application,mogi-1,7,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0464,social.remuneration-rates,8,設問一致,351,設問と四肢,official-13,core,recall,mogi-3,27,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0465,social.remuneration-rates,8,論点仮置き,,なし,official-13,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0466,social.remuneration-rates,8,論点仮置き,,なし,official-13,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0467,social.remuneration-rates,8,設問一致,355,設問のみ,official-13,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0469,social.remuneration-rates,8,論点仮置き,,なし,official-13,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0470,social.remuneration-rates,8,設問一致,358,設問と四肢,official-13,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0471,social.remuneration-rates,8,論点仮置き,,なし,official-13,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0472,social.remuneration-rates,8,論点仮置き,,なし,official-13,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0474,social.remuneration-rates,8,論点仮置き,,なし,official-13,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0476,social.remuneration-rates,8,設問一致,364,設問と四肢,official-13,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0478,social.remuneration-rates,8,論点仮置き,,なし,official-13,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0480,social.remuneration-rates,8,論点仮置き,,なし,official-13,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0481,social.remuneration-rates,8,論点仮置き,,なし,official-13,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0482,social.remuneration-rates,8,論点仮置き,,なし,official-13,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0483,social.remuneration-rates,8,論点仮置き,,なし,official-13,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0484,social.remuneration-rates,8,論点仮置き,,なし,official-13,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0485,social.remuneration-rates,8,設問一致,373,設問と四肢,official-13,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0486,social.remuneration-rates,8,論点仮置き,,なし,official-13,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0487,social.remuneration-rates,8,論点仮置き,,なし,official-13,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0488,social.remuneration-rates,8,論点仮置き,,なし,official-13,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0489,social.remuneration-rates,8,論点仮置き,,なし,official-13,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0490,social.remuneration-rates,8,設問一致,378,設問と四肢,official-13,reinforcement,workflow,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0491,social.remuneration-scope,8,論点仮置き,,なし,official-13,core,recall,mogi-3,30,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0492,social.remuneration-scope,8,論点仮置き,,なし,official-13,core,application,mogi-1,12,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0493,social.short-worker,7,論点仮置き,,なし,official-24,core,application,mogi-3,32,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0494,social.short-worker,7,論点仮置き,,なし,official-24,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0495,social.short-worker,7,論点仮置き,,なし,official-24,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0496,social.short-worker,7,論点仮置き,,なし,official-24,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0497,social.short-worker,8,設問一致,386,設問と四肢,official-24,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0498,social.short-worker,7,論点仮置き,,なし,official-24,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0499,social.short-worker,7,論点仮置き,,なし,official-24,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0500,social.short-worker,7,論点仮置き,,なし,official-24,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0501,social.workplaces,7,論点仮置き,,なし,official-24,core,application,mogi-3,35,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0502,social.workplaces,7,論点仮置き,,なし,official-24,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0503,social.workplaces,8,設問一致,381,設問のみ,official-24,core,workflow,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0504,social.base-days,10,論点仮置き,,なし,official-13 official-15,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0505,social.base-days,10,論点仮置き,,なし,official-13 official-15,core,boundary,mogi-1,17,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0506,social.dependents,9,論点仮置き,,なし,official-25,core,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0507,social.dependents,9,論点仮置き,,なし,official-25,core,boundary,mogi-1,21,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0508,social.dependents,10,設問一致,498,設問と四肢,official-25,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0509,social.dependents,10,設問一致,499,設問と四肢,official-25,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0510,social.dependents,10,設問一致,500,設問と四肢,official-25,reinforcement,workflow,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0511,social.leave-exemption,9,論点仮置き,,なし,official-10 official-25,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0512,social.leave-exemption,9,論点仮置き,,なし,official-10 official-25,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0513,social.leave-exemption,9,論点仮置き,,なし,official-10 official-25,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0517,social.monthly-revision,10,設問一致,463,設問と四肢,official-16,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0518,social.monthly-revision,10,設問一致,465,設問と四肢,official-16,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0519,social.monthly-revision,10,設問一致,466,設問のみ,official-16,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0520,social.monthly-revision,10,設問一致,467,設問と四肢,official-16,core,application,mogi-1,24,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0522,social.monthly-revision,10,設問一致,469,設問と四肢,official-16,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0523,social.monthly-revision,10,設問一致,470,設問と四肢,official-16,core,application,mogi-2,7,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0525,social.monthly-revision,10,設問一致,472,設問と四肢,official-16,reinforcement,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0526,social.monthly-revision,10,論点仮置き,,なし,official-16,core,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0528,social.monthly-revision,10,論点仮置き,,なし,official-16,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0530,social.monthly-revision-requirements,10,論点仮置き,,なし,official-16,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0531,social.monthly-revision-requirements,10,論点仮置き,,なし,official-16,core,application,mogi-1,33,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0532,social.qualification,9,論点仮置き,,なし,official-14,core,workflow,mogi-1,35,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0533,social.qualification,10,設問一致,478,設問と四肢,official-14,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0534,social.qualification,9,論点仮置き,,なし,official-14,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0536,social.qualification,10,設問一致,482,設問と四肢,official-14,core,application,mogi-2,2,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0540,social.qualification,10,設問一致,486,設問と四肢,official-14,reinforcement,workflow,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0541,social.qualification,9,論点仮置き,,なし,official-14,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0542,social.qualification,9,論点仮置き,,なし,official-14,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0544,social.regular-determination,10,論点仮置き,,なし,official-15,core,application,mogi-2,12,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0547,social.regular-determination,10,設問一致,455,設問と四肢,official-15,reinforcement,workflow,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0548,social.regular-determination,10,論点仮置き,,なし,official-15,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0549,social.regular-determination,10,論点仮置き,,なし,official-15,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0550,social.regular-determination,10,論点仮置き,,なし,official-15,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0551,social.regular-determination,10,論点仮置き,,なし,official-15,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0552,social.regular-determination,10,論点仮置き,,なし,official-15,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0553,social.regular-determination,10,論点仮置き,,なし,official-15,reinforcement,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0554,social.regular-determination,10,設問一致,462,設問と四肢,official-15,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0555,employment.benefits,16,設問一致,788,設問のみ,official-27,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0556,employment.benefits,16,設問一致,789,設問と四肢,official-27,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0557,employment.benefits,16,設問一致,790,設問のみ,official-27,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0558,employment.benefits,16,設問一致,791,設問のみ,official-27,core,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0559,labor.workers-comp,16,論点仮置き,,なし,official-28,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0560,labor.workers-comp,16,設問一致,793,設問と四肢,official-28,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0561,labor.workers-comp,16,設問一致,794,設問のみ,official-28,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0563,payroll.my-number,16,論点仮置き,,なし,official-23,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0564,rates.child-support-fund,11,論点仮置き,,なし,official-10,core,misconception,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0565,rates.child-support-fund,11,論点仮置き,,なし,official-10,core,application,mogi-1,27,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0566,rates.employee-pension,11,論点仮置き,,なし,official-10 official-26,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0567,rates.employee-pension,11,論点仮置き,,なし,official-10 official-26,core,application,mogi-1,30,2,知識,金額算出,0,,知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0568,rates.employment-insurance,11,論点仮置き,,なし,official-10 official-27,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0569,rates.employment-insurance,11,論点仮置き,,なし,official-10 official-27,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0570,rates.health-insurance-tokyo,11,論点仮置き,,なし,official-10,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0571,rates.health-insurance-tokyo,11,論点仮置き,,なし,official-10,core,application,,,,知識,金額算出,0,,知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0572,social.care,7,論点仮置き,,なし,official-24,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0573,social.care,7,論点仮置き,,なし,official-24,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0575,social.care,7,設問一致,306,設問と四肢,official-24,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0576,social.care-insurance-age,7,論点仮置き,,なし,official-10 official-24,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0577,social.care-insurance-age,7,論点仮置き,,なし,official-10 official-24,core,application,mogi-2,34,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0578,social.employment-procedures,16,設問一致,799,設問と四肢,official-27,core,workflow,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0579,social.employment-procedures,16,設問一致,800,設問と四肢,official-27,core,workflow,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0580,social.health-benefits,7,論点仮置き,,なし,official-25,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0586,social.health-insurers,7,設問一致,301,設問と四肢,official-24 official-25,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0587,social.health-insurers,7,設問一致,302,設問と四肢,official-24 official-25,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0588,social.leave-exemption,9,論点仮置き,,なし,official-10 official-25,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0589,social.pension-insured-benefits,7,論点仮置き,,なし,official-24 official-26,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0592,social.pension-insured-benefits,7,論点仮置き,,なし,official-24 official-26,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0593,social.pension-insured-benefits,7,設問一致,311,設問と四肢,official-24 official-26,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0594,social.pension-insured-benefits,7,論点仮置き,,なし,official-24 official-26,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0595,social.pension-insured-benefits,7,設問一致,313,設問と四肢,official-24 official-26,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0596,social.pension-insured-benefits,7,論点仮置き,,なし,official-24 official-26,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0605,social.remuneration-rates,7,設問一致,338,設問と四肢,official-13,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0610,social.retirement-health,16,論点仮置き,,なし,official-25,core,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0611,social.retirement-health,16,論点仮置き,,なし,official-25,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0612,social.short-worker,7,論点仮置き,,なし,official-24,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0617,social.short-worker,7,論点仮置き,,なし,official-24,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0621,social.workplaces,7,論点仮置き,,なし,official-24,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0624,social.workplaces,7,設問一致,319,設問と四肢,official-24,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0625,bonus.standard-amount,15,論点仮置き,,なし,official-18,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0626,bonus.standard-amount,15,論点仮置き,,なし,official-18,core,application,mogi-2,35,2,知識,金額算出,0,,知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0628,social.dependents,9,論点仮置き,,なし,official-25,core,boundary,mogi-2,17,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0629,social.dependents,9,論点仮置き,,なし,official-25,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0630,social.dependents,9,論点仮置き,,なし,official-25,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0632,social.leave-exemption,9,論点仮置き,,なし,official-10 official-25,core,boundary,mogi-2,22,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0639,social.loss-of-qualification-premium-month,9,論点仮置き,,なし,official-10,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0640,social.loss-of-qualification-premium-month,9,論点仮置き,,なし,official-10,core,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0642,social.monthly-revision,10,論点仮置き,,なし,official-16,core,recall,mogi-3,12,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0647,social.monthly-revision,9,設問一致,435,設問と四肢,official-16,reinforcement,workflow,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0649,social.short-worker-coverage,7,論点仮置き,,なし,official-24,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0650,social.short-worker-coverage,7,論点仮置き,,なし,official-24,core,application,mogi-2,25,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0651,social.acquisition-determination,9,論点仮置き,,なし,official-14,core,workflow,mogi-2,28,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0652,social.acquisition-determination,9,論点仮置き,,なし,official-14,core,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0653,social.qualification,9,設問一致,401,設問と四肢,official-14,reinforcement,workflow,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0654,social.qualification,9,論点仮置き,,なし,official-14,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0656,social.qualification,9,論点仮置き,,なし,official-14,core,application,mogi-3,24,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0659,social.qualification,9,論点仮置き,,なし,official-14,core,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0663,social.qualification,9,論点仮置き,,なし,official-14,core,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0666,social.regular-determination,10,論点仮置き,,なし,official-15,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0671,social.regular-determination,10,論点仮置き,,なし,official-15,core,recall,mogi-3,34,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0673,labor-insurance.annual-renewal,11,論点仮置き,,なし,official-17,core,workflow,mogi-2,31,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0674,labor.insurance-calculation,11,論点仮置き,,なし,official-17 official-28,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0675,calculation.monthly-withholding,12,論点仮置き,,なし,official-11,core,calculation,mogi-1,36,6,計算,金額算出,1,複数段階,根拠と技能を再確認,再設計未承認
+q-0676,calculation.monthly-withholding,12,論点仮置き,,なし,official-11,core,application,,,,計算,金額算出,1,,根拠と技能を再確認,再設計未承認
+q-0677,calculation.overtime-pay,6,論点仮置き,,なし,official-06,core,calculation,mogi-1,38,6,計算,金額算出,1,複数段階,根拠と技能を再確認,再設計未承認
+q-0678,calculation.overtime-pay,6,論点仮置き,,なし,official-06,core,application,,,,計算,金額算出,1,,根拠と技能を再確認,再設計未承認
+q-0679,calculation.social-insurance,11,論点仮置き,,なし,official-10,core,calculation,mogi-1,40,6,計算,金額算出,1,複数段階,根拠と技能を再確認,再設計未承認
+q-0680,labor.insurance-calculation,11,設問一致,546,設問と四肢,official-17 official-28,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0681,labor.insurance-calculation,11,論点仮置き,,なし,official-17 official-28,core,recall,mogi-1,4,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0682,labor.insurance-calculation,11,論点仮置き,,なし,official-17 official-28,core,boundary,mogi-2,9,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0684,labor-insurance.annual-renewal,11,論点仮置き,,なし,official-17,core,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0685,payroll.integrated-components,14,設問一致,651,設問と四肢,official-05 official-09,core,recall,mogi-3,9,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0686,payroll.integrated-components,14,論点仮置き,,なし,official-05 official-09,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0687,payroll.integrated-components,14,論点仮置き,,なし,official-05 official-09,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0688,payroll.integrated-components,14,論点仮置き,,なし,official-05 official-09,core,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0692,payroll.integrated-components,14,論点仮置き,,なし,official-05 official-09,reinforcement,calculation,,,,計算,式選択,0,,式選択を金額演習と分離,再設計未承認
+q-0693,payroll.integrated-components,14,論点仮置き,,なし,official-05 official-09,reinforcement,calculation,,,,計算,式選択,0,,式選択を金額演習と分離,再設計未承認
+q-0694,payroll.integrated-components,14,論点仮置き,,なし,official-05 official-09,core,calculation,mogi-2,36,6,計算,金額算出,1,部分計算,根拠と技能を再確認,再設計未承認
+q-0697,payroll.integrated-components,14,設問一致,664,設問と四肢,official-05 official-09,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0698,payroll.integrated-components,14,論点仮置き,,なし,official-05 official-09,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0699,payroll.integrated-workflow,14,論点仮置き,,なし,official-05 official-09,core,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0700,payroll.integrated-components,14,設問一致,667,設問と四肢,official-05 official-09,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0701,payroll.integrated-workflow,14,論点仮置き,,なし,official-05 official-09,core,calculation,mogi-2,38,6,計算,金額算出,1,部分計算,根拠と技能を再確認,再設計未承認
+q-0702,payroll.integrated-workflow,14,論点仮置き,,なし,official-05 official-09,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0703,payroll.integrated-workflow,14,設問一致,670,設問と四肢,official-05 official-09,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0705,payroll.integrated-workflow,14,論点仮置き,,なし,official-05 official-09,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0706,payroll.integrated-workflow,14,論点仮置き,,なし,official-05 official-09,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0708,payroll.integrated-workflow,14,設問一致,675,設問と四肢,official-05 official-09,reinforcement,application,,,,知識,金額算出,0,,出典・利用条件確認と独自作問／知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0712,payroll.integrated-workflow,14,論点仮置き,,なし,official-05 official-09,core,workflow,mogi-1,9,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0713,payroll.integrated-workflow,14,論点仮置き,,なし,official-05 official-09,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0717,payroll.integrated-workflow,14,論点仮置き,,なし,official-05 official-09,reinforcement,calculation,,,,計算,式選択,0,,式選択を金額演習と分離,再設計未承認
+q-0722,payroll.integrated-workflow,14,設問一致,689,設問と四肢,official-05 official-09,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0724,payroll.integrated-workflow,14,論点仮置き,,なし,official-05 official-09,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0725,payroll.integrated-workflow,14,論点仮置き,,なし,official-05 official-09,reinforcement,misconception,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0726,payroll.integrated-workflow,14,論点仮置き,,なし,official-05 official-09,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0731,payroll.integrated-workflow,14,設問一致,698,設問と四肢,official-05 official-09,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0732,payroll.integrated-workflow,14,設問一致,699,設問と四肢,official-05 official-09,reinforcement,application,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0734,social.premium-calculation,11,論点仮置き,,なし,official-10,core,calculation,mogi-2,40,6,計算,金額算出,1,複数段階,根拠と技能を再確認,再設計未承認
+q-0735,social.premium-calculation,11,論点仮置き,,なし,official-10,core,application,mogi-1,14,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0738,social.premium-calculation,11,論点仮置き,,なし,official-10,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0740,social.premium-calculation,11,論点仮置き,,なし,official-10,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0741,social.premium-calculation,11,論点仮置き,,なし,official-10,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0742,social.premium-calculation,11,論点仮置き,,なし,official-10,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0743,social.premium-calculation,11,論点仮置き,,なし,official-10,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0747,social.premium-calculation,11,論点仮置き,,なし,official-10,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0748,social.premium-calculation,11,論点仮置き,,なし,official-10,reinforcement,calculation,,,,計算,金額算出,0,,計算パラメータ整備,再設計未承認
+q-0749,social.premium-calculation,11,論点仮置き,,なし,official-10,core,calculation,mogi-3,36,6,計算,金額算出,1,部分計算,根拠と技能を再確認,再設計未承認
+q-0750,social.premium-calculation,11,論点仮置き,,なし,official-10,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0751,social.premium-calculation,11,論点仮置き,,なし,official-10,reinforcement,calculation,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0753,social.premium-calculation,11,論点仮置き,,なし,official-10,reinforcement,calculation,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0759,social.premium-calculation,11,論点仮置き,,なし,official-10,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0760,social.remuneration-application,11,設問一致,529,設問と四肢,official-13,core,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0761,social.remuneration-application,11,設問一致,530,設問と四肢,official-13,reinforcement,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0763,social.remuneration-application,10,論点仮置き,,なし,official-13,core,application,mogi-1,19,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0768,social.remuneration-application,11,設問一致,537,設問と四肢,official-13,core,application,mogi-2,19,2,知識,知識・判断,0,,出典・利用条件確認と独自作問／既読者の初見性を再評価,再設計未承認
+q-0769,social.remuneration-application,10,論点仮置き,,なし,official-13,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0770,social.remuneration-application,10,論点仮置き,,なし,official-13,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0773,social.remuneration-application,10,論点仮置き,,なし,official-13,core,boundary,mogi-3,4,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0775,social.remuneration-application,10,論点仮置き,,なし,official-13,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0777,bonus.insurance,15,論点仮置き,,なし,official-18,reinforcement,calculation,,,,計算,式選択,0,,式選択を金額演習と分離,再設計未承認
+q-0778,bonus.insurance,15,論点仮置き,,なし,official-18,core,application,mogi-2,14,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0779,bonus.insurance,15,論点仮置き,,なし,official-18,reinforcement,calculation,,,,計算,式選択,0,,式選択を金額演習と分離,再設計未承認
+q-0780,bonus.insurance,15,論点仮置き,,なし,official-18,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0781,bonus.insurance,15,論点仮置き,,なし,official-18,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0782,bonus.insurance,15,設問一致,718,設問と四肢,official-18,core,calculation,,,,計算,式選択,0,,出典・利用条件確認と独自作問／式選択を金額演習と分離,再設計未承認
+q-0784,bonus.insurance,15,設問一致,720,設問と四肢,official-18,reinforcement,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0785,bonus.insurance,15,論点仮置き,,なし,official-18,reinforcement,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0786,bonus.insurance,15,論点仮置き,,なし,official-18,reinforcement,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0787,bonus.insurance,15,論点仮置き,,なし,official-18,reinforcement,workflow,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0788,bonus.insurance,15,論点仮置き,,なし,official-18,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0789,bonus.insurance,15,論点仮置き,,なし,official-18,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0790,bonus.insurance,15,論点仮置き,,なし,official-18,reinforcement,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0791,bonus.leave-exemption,15,論点仮置き,,なし,official-18,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0792,bonus.leave-exemption,15,論点仮置き,,なし,official-18,core,boundary,mogi-2,4,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0793,bonus.leave-exemption,15,論点仮置き,,なし,official-18,core,boundary,mogi-3,14,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0794,bonus.leave-exemption,15,論点仮置き,,なし,official-18,core,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0795,bonus.leave-exemption,15,論点仮置き,,なし,official-18,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0797,bonus.net-pay,15,論点仮置き,,なし,official-19,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0799,bonus.net-pay,15,設問一致,747,設問と四肢,official-19,reinforcement,recall,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0800,bonus.net-pay,15,論点仮置き,,なし,official-19,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0801,bonus.standard,15,論点仮置き,,なし,official-18,core,boundary,,,,知識,金額算出,0,,知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0802,bonus.withholding,15,論点仮置き,,なし,official-19,reinforcement,application,,,,知識,金額算出,0,,知識枠の金額算出と検算方法を再評価,再設計未承認
+q-0803,bonus.standard,15,論点仮置き,,なし,official-18,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0809,bonus.standard,15,論点仮置き,,なし,official-18,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0811,bonus.standard,15,論点仮置き,,なし,official-18,reinforcement,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0812,bonus.standard,15,設問一致,710,設問と四肢,official-18,reinforcement,boundary,,,,知識,知識・判断,0,,出典・利用条件確認と独自作問,再設計未承認
+q-0815,bonus.withholding,15,論点仮置き,,なし,official-19,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0818,bonus.withholding,15,論点仮置き,,なし,official-19,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0826,bonus.withholding,15,論点仮置き,,なし,official-19,reinforcement,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0827,calculation.bonus-withholding,15,論点仮置き,,なし,official-18 official-19,core,calculation,mogi-3,38,6,計算,金額算出,1,複数段階,根拠と技能を再確認,再設計未承認
+q-0828,calculation.bonus-withholding,15,論点仮置き,,なし,official-18 official-19,core,application,,,,計算,金額算出,1,,根拠と技能を再確認,再設計未承認
+q-0829,calculation.net-pay,14,論点仮置き,,なし,official-09,core,calculation,mogi-3,40,6,計算,金額算出,1,総合計算,根拠と技能を再確認,再設計未承認
+q-0830,calculation.net-pay,14,論点仮置き,,なし,official-09,core,calculation,,,,計算,金額算出,1,,根拠と技能を再確認,再設計未承認
+q-0831,calculation.social-insurance,11,論点仮置き,,なし,official-10,core,boundary,,,,計算,金額算出,1,,根拠と技能を再確認,再設計未承認
+q-0832,payroll.absence-vs-disciplinary-reduction,6,論点仮置き,,なし,official-07,core,recall,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0833,payroll.mynumber-handling,16,論点仮置き,,なし,official-23,core,application,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0834,social.pension-grade-range,8,論点仮置き,,なし,official-13 official-26,core,misconception,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0835,social.remuneration-scope,8,論点仮置き,,なし,official-13,core,boundary,,,,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認
+q-0836,commute.car-distance-limit,12,論点仮置き,,なし,official-08,core,application,,,,計算,金額算出,1,,根拠と技能を再確認,再設計未承認
+q-0837,bonus.withholding-method,15,論点仮置き,,なし,official-19,core,application,mogi-3,5,2,知識,知識・判断,0,,根拠と技能を再確認,再設計未承認

@@ -9,6 +9,7 @@ const props = defineProps<{
     course: { name: string };
     units: SkillTreeUnit[];
     curriculum?: LearningCurriculum;
+    payrollLab?: boolean;
 }>();
 
 const allLessons = computed(() => props.units.flatMap((unit) => unit.lessons));
@@ -59,6 +60,15 @@ const unitClasses = {
 
 <template>
     <Head title="学習" />
+    <Link
+        v-if="payrollLab"
+        href="/learn/payroll"
+        class="mb-5 flex items-center justify-between rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm text-teal-900 dark:border-teal-800 dark:bg-teal-950 dark:text-teal-100"
+        ><span
+            ><strong class="block text-base">給与実務トレーニング</strong
+            >16章で学び、架空の会社の給与を締めよう</span
+        ><span aria-hidden="true">→</span></Link
+    >
 
     <template v-if="curriculum">
         <p class="mb-1 text-xs font-bold text-[#285ac8]">

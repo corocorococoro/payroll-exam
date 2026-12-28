@@ -79,6 +79,7 @@ class LearnController extends Controller
         })->values();
 
         return Inertia::render('learn/Index', [
+            'payrollLab' => app()->environment(['local', 'testing']),
             'curriculum' => app(LearningCurriculumService::class)->overview($request->user()),
             'course' => ['name' => $course->name],
             'units' => $units,
