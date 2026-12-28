@@ -43,7 +43,7 @@ class PayrollLabController extends Controller
         $map = [];
         foreach ($items as $item) {
             $map[] = [
-                ...Arr::only($item, ['id', 'title', 'track']),
+                ...Arr::only($item, ['id', 'title', 'track', 'revision']),
                 'count' => count($item['tasks']),
                 'passed' => in_array($item['revision'], $passed, true),
             ];

@@ -271,3 +271,17 @@
         animation: none;
     }
 }
+
+/* キーボード移動時も、固定されたナビゲーションの下に操作を隠さない。 */
+:where(button, a, summary, input, select, textarea):focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+.learning-shell :where(button, a, summary, input, select, textarea) {
+    scroll-margin-block: 9rem 6rem;
+}
+@media (prefers-reduced-motion: reduce) {
+    .learning-shell * {
+        transition-duration: 0s !important;
+    }
+}

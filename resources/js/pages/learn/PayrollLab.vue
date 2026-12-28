@@ -1,17 +1,23 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 import {
     ArrowRight,
     CheckCircle2,
     ChevronLeft,
     ExternalLink,
 } from '@lucide/vue';
-import { computed, nextTick, ref } from 'vue';
-import KyuchanMoment from '@/components/KyuchanMoment.vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import Kyuchan from '@/components/Kyuchan.vue';
 import PayrollDocuments from '@/components/PayrollDocuments.vue';
 import { postJson } from '@/lib/api';
+import { normalizeAnswer } from '@/lib/normalizeAnswer';
 
-type Exercise = { id: string; title: string; track: 'path' | 'practice' };
+type Exercise = {
+    revision: string;
+    id: string;
+    title: string;
+    track: 'path' | 'practice';
+};
 type Sheet = { title: string; headers: string[]; rows: string[][] };
 type Task = { prompt: string; options?: string[]; unit?: string };
 type Grade = {
@@ -22,7 +28,6 @@ const props = defineProps<{
     exercises: (Exercise & { passed: boolean; count: number })[];
     active:
         | (Exercise & {
-              revision: string;
               intro: string;
               documents?: Sheet[];
               tasks: Task[];
@@ -56,18 +61,94 @@ const next = computed(
         ],
 );
 const answers = ref<string[]>(props.active?.tasks.map(() => '') ?? []);
+const userId = usePage().props.auth.user.id;
+const key = (item: Exercise) =>
+    'payroll:' + userId + ':' + item.id + ':' + item.revision;
+const draftIds = ref<string[]>([]);
+const restored = ref(false);
+const storageFailed = ref(false);
+const resume = computed(
+    () =>
+        props.exercises.find((item) => draftIds.value.includes(item.id)) ??
+        props.exercises.find((item) => !item.passed),
+);
+const firstBlank = computed(() =>
+    answers.value.findIndex((value) => !value.trim()),
+);
+const filled = computed(
+    () => answers.value.filter((value) => value.trim()).length,
+);
+const invalidIndex = ref(-1);
+const jump = async (i: number) => {
+    await nextTick();
+    const field = document.getElementById('answer-' + i);
+    field?.scrollIntoView({ block: 'center' });
+    field
+        ?.querySelector<HTMLInputElement>('input')
+        ?.focus({ preventScroll: true });
+};
+onMounted(() => {
+    for (const item of props.exercises) {
+        try {
+            const raw = sessionStorage.getItem(key(item));
+
+            if (!raw) {
+                continue;
+            }
+
+            const draft: unknown = JSON.parse(raw);
+
+            if (
+                !Array.isArray(draft) ||
+                draft.length !== item.count ||
+                draft.some((v) => typeof v !== 'string') ||
+                !draft.some((v) => v.trim())
+            ) {
+                continue;
+            }
+
+            draftIds.value.push(item.id);
+
+            if (props.active?.id === item.id) {
+                answers.value = draft;
+                restored.value = true;
+            }
+        } catch {
+            storageFailed.value = true;
+        }
+    }
+});
+function saveDraft() {
+    const item = props.active;
+
+    if (!item) {
+        return;
+    }
+
+    try {
+        if (grade.value?.passed || !answers.value.some((v) => v.trim())) {
+            sessionStorage.removeItem(key(item));
+        } else {
+            sessionStorage.setItem(key(item), JSON.stringify(answers.value));
+        }
+    } catch {
+        storageFailed.value = true;
+    }
+}
+watch(
+    answers,
+    () => {
+        error.value = '';
+        invalidIndex.value = -1;
+        saveDraft();
+    },
+    { deep: true },
+);
 const busy = ref(false);
 const grade = ref<Grade | null>(null);
 const error = ref('');
 const reader = ref<HTMLDialogElement>();
 const summary = ref<HTMLElement>();
-function normalize(value: string) {
-    const text = value.normalize('NFKC').trim();
-
-    return /^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(text)
-        ? text.replaceAll(',', '')
-        : '';
-}
 async function submit() {
     const item = props.active;
 
@@ -77,17 +158,19 @@ async function submit() {
 
     error.value = '';
     const values = item.tasks.map((task, i) =>
-        task.options ? answers.value[i] : normalize(answers.value[i]),
+        task.options ? answers.value[i] : normalizeAnswer(answers.value[i]),
     );
     const invalid = item.tasks.findIndex(
-        (task, i) => !values[i] || (!task.options && values[i].length > 12),
+        (task, i) =>
+            !values[i] || (!task.options && !/^\d{1,12}$/.test(values[i])),
     );
 
     if (invalid !== -1) {
-        error.value =
-            '問' +
-            (invalid + 1) +
-            'の解答を確認してください。金額や人数は12桁以内の整数で入力します。';
+        invalidIndex.value = invalid;
+        error.value = answers.value[invalid].trim()
+            ? '12桁以内の整数で入力してください。例 12,500'
+            : 'この問題に解答してください。';
+        await jump(invalid);
 
         return;
     }
@@ -99,21 +182,33 @@ async function submit() {
             revision: item.revision,
             answers: values,
         });
+        saveDraft();
         await nextTick();
         summary.value?.focus();
+        summary.value?.scrollIntoView({ block: 'center' });
     } catch (e) {
         error.value =
-            e instanceof Error
+            e instanceof Error && e.message.includes('教材が更新')
                 ? e.message
-                : '採点できませんでした。もう一度お試しください。';
+                : '採点できませんでした。入力は残っています。通信を確認してもう一度採点してください。';
     } finally {
         busy.value = false;
     }
 }
 function retry() {
+    const previous = grade.value;
+
+    if (!previous) {
+        return;
+    }
+
+    const focusIndex = previous.results.findIndex((row) => !row.correct);
+    answers.value = answers.value.map((v, i) =>
+        previous.passed || !previous.results[i].correct ? '' : v,
+    );
     grade.value = null;
-    answers.value.fill('');
-    window.scrollTo(0, 0);
+    restored.value = false;
+    void jump(Math.max(0, focusIndex));
 }
 </script>
 
@@ -141,12 +236,41 @@ function retry() {
             <h1 class="text-2xl font-bold tracking-tight">
                 給与計算から月次締めまで
             </h1>
-            <KyuchanMoment
-                class="my-4"
-                mood="point"
-                :size="84"
-                message="計算の根拠をたどってみよう。ここでの結果は2級の模試判定やXPには影響しないよ。"
-            />
+            <div
+                class="my-4 flex items-center justify-between gap-3 rounded-2xl border border-teal-100 bg-gradient-to-br from-teal-50 to-white p-5 dark:border-teal-900 dark:from-teal-950 dark:to-gray-900"
+            >
+                <div v-if="resume">
+                    <p
+                        class="text-sm font-bold text-teal-800 dark:text-teal-200"
+                    >
+                        {{
+                            draftIds.includes(resume.id)
+                                ? '入力の続きから'
+                                : '次の練習'
+                        }}
+                        ・ {{ resume.count }}問
+                    </p>
+                    <h2 class="my-2 text-lg font-bold">{{ resume.title }}</h2>
+                    <Link
+                        :href="base + '/' + resume.id"
+                        class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-800 px-5 font-bold text-white"
+                        >{{
+                            draftIds.includes(resume.id)
+                                ? '再開する'
+                                : '練習を始める'
+                        }}<ArrowRight class="size-4"
+                    /></Link>
+                </div>
+                <div v-else>
+                    <h2 class="text-lg font-bold">
+                        全16章と月次締めを完了しました
+                    </h2>
+                    <p class="mt-1 text-sm">
+                        次は模試で、初めて見る問題を解いてみましょう。
+                    </p>
+                </div>
+                <Kyuchan mood="point" :size="87" />
+            </div>
             <nav
                 class="my-5 flex items-center gap-2 text-sm font-semibold text-teal-800 dark:text-teal-200"
             >
@@ -161,6 +285,9 @@ function retry() {
                     >2級模試へ →</Link
                 >
             </nav>
+            <p class="mb-4 text-sm text-slate-600 dark:text-slate-300">
+                全問正解で完了。ここでの練習は模試の判定やXPに影響しません。
+            </p>
             <section
                 :id="group.track"
                 v-for="(group, g) in groups"
@@ -209,7 +336,11 @@ function retry() {
                             }}<span
                                 class="mt-1 block text-xs font-normal text-slate-500 dark:text-slate-400"
                                 >{{ item.count }}問{{
-                                    item.passed ? ' ・ 再挑戦' : ''
+                                    draftIds.includes(item.id)
+                                        ? ' ・ 入力途中'
+                                        : item.passed
+                                          ? ' ・ 再挑戦'
+                                          : ''
                                 }}</span
                             ></span
                         ><ArrowRight class="size-4 shrink-0" />
@@ -224,9 +355,32 @@ function retry() {
         </template>
         <template v-else>
             <h1 class="text-2xl font-bold">{{ active.title }}</h1>
-            <p class="my-4 text-sm leading-7 whitespace-pre-line">
+            <p class="mt-3 mb-4 text-sm leading-7 whitespace-pre-line">
                 {{ active.intro }}
             </p>
+            <p
+                role="status"
+                class="mb-4 text-sm text-teal-800 dark:text-teal-200"
+            >
+                {{
+                    storageFailed
+                        ? 'このブラウザでは入力途中の保存ができません。'
+                        : restored
+                          ? 'このタブで入力していた解答を復元しました。'
+                          : '途中の入力はこのタブ内に保存されます。'
+                }}
+            </p>
+            <button
+                v-if="restored"
+                class="mb-4 rounded-xl bg-teal-800 px-4 py-3 text-sm font-bold text-white"
+                @click="jump(firstBlank === -1 ? 0 : firstBlank)"
+            >
+                {{
+                    firstBlank === -1
+                        ? '入力内容を確認する'
+                        : '未回答の問' + (firstBlank + 1) + 'へ'
+                }}
+            </button>
             <details
                 v-if="active.modules.length"
                 class="mb-5 rounded-xl border border-blue-200 p-4 text-sm dark:border-blue-900"
@@ -251,18 +405,34 @@ function retry() {
             >
                 <aside
                     v-if="active.documents?.length"
-                    class="min-w-0 space-y-4 lg:sticky lg:top-20 lg:max-h-[78vh] lg:overflow-auto"
+                    class="min-w-0 space-y-4 lg:sticky lg:top-32 lg:max-h-[calc(100dvh-9rem)] lg:overflow-auto"
                 >
                     <PayrollDocuments :sheets="active.documents" />
                 </aside>
-                <form class="min-w-0 space-y-4" @submit.prevent="submit">
+                <form
+                    novalidate
+                    class="min-w-0 space-y-4"
+                    @submit.prevent="submit"
+                >
                     <template v-if="active.documents?.length">
                         <div
-                            class="sticky top-[118px] z-10 flex justify-end md:top-16 lg:hidden"
+                            class="sticky top-16 z-10 flex min-h-12 items-center justify-between gap-1 bg-[#f7f8fb] py-2 md:top-[120px] lg:static dark:bg-gray-950"
                         >
+                            <span class="text-sm font-bold tabular-nums"
+                                >{{ filled }} /
+                                {{ active.tasks.length }} 問入力</span
+                            >
+                            <button
+                                v-if="firstBlank !== -1 && !grade"
+                                type="button"
+                                class="px-1 py-2 text-sm font-semibold text-blue-700 dark:text-blue-300"
+                                @click="jump(firstBlank)"
+                            >
+                                未回答へ ↓
+                            </button>
                             <button
                                 type="button"
-                                class="rounded-full border border-teal-700 bg-white px-4 py-2 text-sm font-bold text-teal-800 shadow-sm dark:bg-teal-950 dark:text-teal-100"
+                                class="rounded-full border border-teal-700 bg-white px-4 py-2 text-sm font-bold text-teal-800 shadow-sm lg:hidden dark:bg-teal-950 dark:text-teal-100"
                                 @click="reader?.showModal()"
                             >
                                 資料を見返す
@@ -301,12 +471,29 @@ function retry() {
                                 ? '全問正解です！'
                                 : '解説を確認して、もう一度挑戦しましょう。'
                         }}
+                        <button
+                            v-if="!grade.passed"
+                            type="button"
+                            class="mt-3 block rounded-lg bg-blue-700 px-4 py-3 text-sm text-white"
+                            @click="retry"
+                        >
+                            間違えた問題だけ解き直す
+                        </button>
                     </div>
                     <section
+                        :id="'answer-' + i"
+                        :class="{ 'ring-2 ring-rose-500': invalidIndex === i }"
                         v-for="(task, i) in active.tasks"
                         :key="i"
                         class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900"
                     >
+                        <p
+                            v-if="invalidIndex === i"
+                            role="alert"
+                            class="mb-2 font-semibold text-rose-700 dark:text-rose-300"
+                        >
+                            {{ error }}
+                        </p>
                         <fieldset :disabled="!!grade || busy" class="min-w-0">
                             <legend
                                 class="mb-3 text-sm leading-6 font-semibold"
@@ -371,7 +558,11 @@ function retry() {
                             </p>
                         </div>
                     </section>
-                    <p v-if="error" role="alert" class="text-sm text-red-600">
+                    <p
+                        v-if="error && invalidIndex === -1"
+                        role="alert"
+                        class="text-sm text-red-600"
+                    >
                         {{ error }}
                     </p>
                     <button
@@ -387,13 +578,21 @@ function retry() {
                             class="w-full rounded-xl border border-blue-400 p-3 font-bold"
                             @click="retry"
                         >
-                            もう一度解く
+                            {{
+                                grade.passed
+                                    ? '全問をもう一度解く'
+                                    : '間違えた問題だけ解き直す'
+                            }}
                         </button>
                         <Link
-                            :href="next ? base + '/' + next.id : base"
+                            :href="
+                                grade.passed && next
+                                    ? base + '/' + next.id
+                                    : base
+                            "
                             class="block rounded-xl bg-blue-700 p-3 text-center font-bold text-white"
                             >{{
-                                next
+                                grade.passed && next
                                     ? '次へ ・ ' + next.title
                                     : '一覧で進捗を確認'
                             }}</Link

@@ -10,6 +10,7 @@ import ReferenceSheetsModal from '@/components/ReferenceSheetsModal.vue';
 import { useLearningRewards } from '@/composables/useLearningRewards';
 import { postJson } from '@/lib/api';
 import { formatReviewDate } from '@/lib/date';
+import { normalizeAnswer } from '@/lib/normalizeAnswer';
 import type { AnswerResult, PlayerQuestion, ReferenceSheetData } from '@/types';
 
 type ReviewQuestion = PlayerQuestion & { unit_name: string; box: number };
@@ -45,7 +46,7 @@ const progress = computed(() =>
 const canCheck = computed(() =>
     current.value?.type === 'choice'
         ? selectedChoice.value !== null
-        : numericInput.value.trim() !== '',
+        : normalizeAnswer(numericInput.value) !== '',
 );
 
 async function check() {
@@ -63,11 +64,16 @@ async function check() {
             answer:
                 current.value.type === 'choice'
                     ? selectedChoice.value
-                    : numericInput.value.trim(),
+                    : normalizeAnswer(numericInput.value),
             context: 'review',
             lesson_id: null,
         });
         rewards.answer(result.value);
+        requestAnimationFrame(() =>
+            document
+                .querySelector('.learning-feedback')
+                ?.scrollIntoView({ block: 'start' }),
+        );
 
         if (result.value.correct) {
             correctCount.value++;
@@ -89,6 +95,7 @@ function next() {
 
     if (index.value >= props.questions.length - 1) {
         finished.value = true;
+        window.scrollTo(0, 0);
         rewards.complete(
             0,
             correctCount.value === props.questions.length &&
@@ -102,6 +109,7 @@ function next() {
     selectedChoice.value = null;
     numericInput.value = '';
     result.value = null;
+    window.scrollTo(0, 0);
 }
 </script>
 
@@ -115,7 +123,7 @@ function next() {
     >
         <Kyuchan mood="sleepy" effect="zzz" :size="140" />
         <h1 class="mt-3 text-xl font-semibold text-gray-700 dark:text-gray-100">
-            今日の復習は完了しました
+            今は復習する問題がありません
         </h1>
         <p class="mt-1 text-sm text-gray-400">
             次の復習日になったら、ここに問題が表示されます。
@@ -143,7 +151,7 @@ function next() {
         <h1
             class="mt-2 text-2xl font-semibold text-gray-700 dark:text-gray-100"
         >
-            復習が完了しました
+            {{ remainingDue ? '今回の復習結果' : '今日の復習が完了しました' }}
         </h1>
         <p class="mt-1 text-sm font-bold text-gray-500">
             {{ correctCount }} / {{ questions.length }} 問正解
@@ -210,6 +218,14 @@ function next() {
                     >{{ index + 1 }} / {{ questions.length }}</span
                 >
             </div>
+            <p
+                v-if="due_total > questions.length"
+                class="mb-2 text-sm text-slate-600 dark:text-slate-300"
+            >
+                復習は全{{ due_total }}問。今回は{{
+                    questions.length
+                }}問に取り組みます。
+            </p>
             <div
                 class="h-3 overflow-hidden rounded-full bg-blue-100 dark:bg-gray-800"
             >
@@ -254,6 +270,7 @@ function next() {
                 <button
                     v-for="choice in current.choices"
                     :key="choice.key"
+                    :aria-pressed="selectedChoice === choice.key"
                     :disabled="result !== null || checking"
                     :class="[
                         'flex items-start gap-3 rounded-md border bg-white p-3.5 text-left text-sm font-medium transition dark:bg-gray-900',
@@ -305,7 +322,7 @@ function next() {
             <div
                 v-if="result"
                 :class="[
-                    'learning-feedback rounded-lg border p-4',
+                    'learning-feedback scroll-mt-36 rounded-lg border p-4',
                     result.correct
                         ? 'border-emerald-200 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950'
                         : 'border-rose-200 bg-rose-50 dark:border-rose-900 dark:bg-rose-950',
@@ -420,6 +437,7 @@ function next() {
             </button>
             <p
                 v-if="errorMessage"
+                role="alert"
                 class="text-center text-sm font-bold text-rose-500"
             >
                 {{ errorMessage }}

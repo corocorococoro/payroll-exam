@@ -39,14 +39,18 @@ const props = defineProps<{
     reference_sheets_unavailable: boolean;
 }>();
 
-const index = ref(0);
+const firstBlank = computed(() =>
+    props.questions.findIndex((q) => !answers[String(q.id)]?.trim()),
+);
+
 const answers = reactive<Record<string, string>>({ ...props.attempt.answers });
+const index = ref(Math.max(0, firstBlank.value));
 const remaining = ref(props.attempt.remaining_seconds);
 const savedAt = ref<string | null>(null);
 const saving = ref(false);
 const saveError = ref<string | null>(null);
 const sheetsOpen = ref(false);
-const sheetOpen = ref(false);
+const submission = ref<HTMLDialogElement>();
 const navigationOpen = ref(false);
 const calculatorOpen = ref(false);
 const calcExpression = ref('');
@@ -67,6 +71,10 @@ const formattedTime = computed(
 );
 
 function save(): Promise<void> {
+    if (!Object.keys(answers).length) {
+        return Promise.resolve();
+    }
+
     saveRequested = true;
 
     if (activeSave) {
@@ -90,7 +98,7 @@ function save(): Promise<void> {
     })()
         .catch((error: unknown) => {
             saveError.value =
-                error instanceof Error
+                error instanceof Error && !(error instanceof TypeError)
                     ? error.message
                     : '解答を保存できませんでした';
 
@@ -114,10 +122,23 @@ function selectAnswer(value: string) {
 }
 function go(position: number) {
     index.value = Math.max(0, Math.min(props.questions.length - 1, position));
-    sheetOpen.value = false;
+    submission.value?.close();
     navigationOpen.value = false;
+    window.scrollTo(0, 0);
 }
 
+async function leave() {
+    if (finishing.value) {
+        return;
+    }
+
+    try {
+        await save();
+        router.visit('/mock-exams');
+    } catch {
+        submission.value?.close();
+    }
+}
 function calculate() {
     const match = calcExpression.value
         .replace(/\s/g, '')
@@ -156,18 +177,42 @@ async function finish() {
     saveError.value = null;
 
     try {
-        await save();
-        router.post(`/mock-attempts/${props.attempt.id}/finish`);
+        if (remaining.value > 0) {
+            await save();
+        }
+
+        router.post(
+            `/mock-attempts/${props.attempt.id}/finish`,
+            {},
+            {
+                onFinish: () => {
+                    finishing.value = false;
+                },
+            },
+        );
     } catch {
         finishing.value = false;
     }
 }
 
 onMounted(() => {
+    const deadline = Date.now() + remaining.value * 1000;
     timer = setInterval(() => {
-        remaining.value = Math.max(0, remaining.value - 1);
+        remaining.value = Math.max(
+            0,
+            Math.ceil((deadline - Date.now()) / 1000),
+        );
 
         if (remaining.value === 0) {
+            if (timer) {
+                clearInterval(timer);
+            }
+
+            if (autosave) {
+                clearInterval(autosave);
+            }
+
+            submission.value?.showModal();
             void finish();
         }
     }, 1000);
@@ -193,8 +238,9 @@ onBeforeUnmount(() => {
             <div class="mx-auto flex h-14 max-w-5xl items-center gap-3 px-3">
                 <a
                     href="/mock-exams"
-                    aria-label="模試一覧へ"
-                    class="text-gray-400"
+                    aria-label="解答を保存して模試一覧へ"
+                    class="text-gray-500"
+                    @click.prevent="leave"
                     ><X class="size-5"
                 /></a>
                 <p
@@ -202,7 +248,8 @@ onBeforeUnmount(() => {
                 >
                     {{ attempt.name }}
                 </p>
-                <span class="flex items-center gap-1 text-xs text-gray-400"
+                <span
+                    class="ml-auto flex items-center gap-1 text-xs text-slate-600 dark:text-slate-300"
                     ><Save class="size-3" />{{
                         saveError
                             ? '保存できませんでした'
@@ -300,6 +347,10 @@ onBeforeUnmount(() => {
                     <button
                         v-for="choice in current.choices"
                         :key="choice.key"
+                        :aria-pressed="
+                            answers[String(current.id)] === choice.key
+                        "
+                        :disabled="finishing || remaining === 0"
                         :class="[
                             'flex w-full items-start gap-3 rounded-md border bg-white p-3.5 text-left text-sm transition dark:bg-gray-900',
                             answers[String(current.id)] === choice.key
@@ -326,11 +377,15 @@ onBeforeUnmount(() => {
                     v-else
                     class="mt-4 rounded-md border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900"
                 >
-                    <label class="mb-2 block text-xs font-bold text-gray-400"
+                    <label
+                        for="exam-answer"
+                        class="mb-2 block text-xs font-bold text-gray-500"
                         >解答（数値）</label
                     ><input
                         :value="answers[String(current.id)] ?? ''"
+                        id="exam-answer"
                         inputmode="numeric"
+                        :disabled="finishing || remaining === 0"
                         class="w-full rounded-xl border border-gray-200 px-4 py-3 text-lg font-bold focus:border-[#2864f0] focus:outline-none dark:border-gray-700 dark:bg-gray-800"
                         @input="
                             answers[String(current.id)] = (
@@ -342,9 +397,17 @@ onBeforeUnmount(() => {
                 </div>
                 <p
                     v-if="saveError"
+                    role="alert"
                     class="mt-3 text-center text-xs font-bold text-rose-600"
                 >
-                    {{ saveError }}。通信を確認して、もう一度解答してください。
+                    {{
+                        saveError
+                    }}。通信を確認して、入力を残したまま再試行できます。<button
+                        class="ml-2 underline"
+                        @click="queueSave"
+                    >
+                        再保存
+                    </button>
                 </p>
                 <div class="mt-5 flex justify-between">
                     <button
@@ -362,7 +425,7 @@ onBeforeUnmount(() => {
                     ><button
                         v-else
                         class="rounded-xl bg-rose-500 px-5 py-2 text-sm font-bold text-white"
-                        @click="sheetOpen = true"
+                        @click="submission?.showModal()"
                     >
                         提出確認
                     </button>
@@ -394,12 +457,12 @@ onBeforeUnmount(() => {
                     <button
                         v-for="(question, i) in questions"
                         :key="question.id"
-                        :aria-label="`問${question.position} ${answers[String(question.id)] ? '解答済み' : '未回答'}`"
+                        :aria-label="`問${question.position} ${answers[String(question.id)]?.trim() ? '解答済み' : '未回答'}`"
                         :aria-current="i === index ? 'step' : undefined"
                         :class="[
                             'aspect-square rounded-lg text-xs font-bold',
                             i === index ? 'ring-2 ring-[#2864f0]' : '',
-                            answers[String(question.id)]
+                            answers[String(question.id)]?.trim()
                                 ? 'bg-[#2864f0] text-white'
                                 : 'bg-gray-100 text-gray-500 dark:bg-gray-800',
                         ]"
@@ -412,7 +475,7 @@ onBeforeUnmount(() => {
                     class="mt-5 w-full rounded-xl bg-rose-500 py-2.5 text-sm font-semibold text-white"
                     @click="
                         navigationOpen = false;
-                        sheetOpen = true;
+                        submission?.showModal();
                     "
                 >
                     採点する
@@ -432,34 +495,48 @@ onBeforeUnmount(() => {
                 }}
             </button>
         </nav>
-        <div
-            v-if="sheetOpen"
-            class="fixed inset-0 z-40 flex items-end justify-center bg-black/40 p-4 sm:items-center"
+        <dialog
+            ref="submission"
+            aria-label="提出の確認"
+            class="m-auto w-[min(92vw,28rem)] rounded-2xl bg-white p-5 text-slate-900 backdrop:bg-black/40 dark:bg-gray-900 dark:text-white"
+            @cancel="(finishing || remaining === 0) && $event.preventDefault()"
         >
-            <div
-                class="w-full max-w-md rounded-lg bg-white p-5 dark:bg-gray-900"
+            <h2 class="text-lg font-semibold">
+                {{
+                    remaining === 0 ? '制限時間になりました' : '提出しますか？'
+                }}
+            </h2>
+            <p class="mt-1 text-sm text-gray-500">
+                解答済み {{ answeredCount }} /
+                {{ questions.length }}問。提出後は変更できません。
+            </p>
+            <p v-if="saveError" role="alert" class="mt-2 text-sm text-rose-700">
+                {{ saveError }}。通信を確認し、再試行してください。
+            </p>
+            <button
+                v-if="firstBlank !== -1 && remaining > 0"
+                class="mt-3 w-full rounded-lg bg-blue-50 p-3 font-bold text-blue-800"
+                :disabled="finishing"
+                @click="go(firstBlank)"
             >
-                <h2 class="text-lg font-semibold">提出しますか？</h2>
-                <p class="mt-1 text-sm text-gray-500">
-                    解答済み {{ answeredCount }} /
-                    {{ questions.length }}問。提出後は変更できません。
-                </p>
-                <div class="mt-4 grid grid-cols-2 gap-3">
-                    <button
-                        class="rounded-xl border py-3 font-bold"
-                        @click="sheetOpen = false"
-                    >
-                        戻って確認</button
-                    ><button
-                        :disabled="finishing"
-                        class="rounded-xl bg-rose-500 py-3 font-semibold text-white"
-                        @click="finish"
-                    >
-                        {{ finishing ? '採点中…' : '提出して採点' }}
-                    </button>
-                </div>
+                未回答の問{{ firstBlank + 1 }}を確認する
+            </button>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+                <button
+                    class="rounded-xl border py-3 font-bold"
+                    :disabled="finishing || remaining === 0"
+                    @click="submission?.close()"
+                >
+                    戻って確認</button
+                ><button
+                    :disabled="finishing"
+                    class="rounded-xl bg-rose-500 py-3 font-semibold text-white"
+                    @click="finish"
+                >
+                    {{ finishing ? '採点中…' : '提出して採点' }}
+                </button>
             </div>
-        </div>
+        </dialog>
         <ReferenceSheetsModal
             :sheets="reference_sheets"
             :open="sheetsOpen"

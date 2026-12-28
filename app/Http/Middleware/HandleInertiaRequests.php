@@ -70,8 +70,8 @@ class HandleInertiaRequests extends Middleware
             'today_xp' => $activity->xp ?? 0,
             'goal_met' => $activity->goal_met ?? false,
             'daily_goal' => $user->daily_goal,
-            'exam_date' => $user->exam_date?->toDateString() ?? '2026-11-22',
-            'days_to_exam' => (int) today()->diffInDays($user->exam_date ?? '2026-11-22', false),
+            'exam_date' => $user->exam_date?->toDateString(),
+            'days_to_exam' => $user->exam_date ? (int) today()->diffInDays($user->exam_date, false) : null,
             'xp_progress' => app(XpLevelService::class)->progress($user),
         ];
     }

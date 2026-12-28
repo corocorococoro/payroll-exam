@@ -8,7 +8,7 @@ import {
     RotateCcw,
     Trophy,
 } from '@lucide/vue';
-import { ref } from 'vue';
+import { nextTick, ref } from 'vue';
 import KyuchanMoment from '@/components/KyuchanMoment.vue';
 
 type Exam = {
@@ -25,9 +25,22 @@ type Exam = {
 };
 
 defineProps<{ exams: Exam[] }>();
+const confirmStart = ref<HTMLDialogElement>();
+const selected = ref<Exam | null>(null);
+const duration = ref<'standard' | 'compressed'>('standard');
+async function choose(exam: Exam, mode: 'standard' | 'compressed') {
+    selected.value = exam;
+    duration.value = mode;
+    await nextTick();
+    confirmStart.value?.showModal();
+}
 const starting = ref<number | null>(null);
 
 function start(exam: Exam, mode: 'standard' | 'compressed') {
+    if (starting.value !== null) {
+        return;
+    }
+
     starting.value = exam.id;
     router.post(
         `/mock-exams/${exam.id}/attempts`,
@@ -35,6 +48,7 @@ function start(exam: Exam, mode: 'standard' | 'compressed') {
         {
             onFinish: () => {
                 starting.value = null;
+                confirmStart.value?.close();
             },
         },
     );
@@ -66,7 +80,7 @@ function start(exam: Exam, mode: 'standard' | 'compressed') {
             </div>
             <KyuchanMoment
                 mood="confident"
-                message="本番と同じ120分で実力を確認できます"
+                message="合格の目安を知りたいときは、初回に120分を選びましょう。"
                 :size="84"
                 compact
                 class="mt-3 sm:mt-0"
@@ -74,6 +88,17 @@ function start(exam: Exam, mode: 'standard' | 'compressed') {
         </div>
     </div>
 
+    <p
+        v-if="!exams.length"
+        role="status"
+        class="rounded-xl bg-white p-5 dark:bg-gray-900"
+    >
+        現在受けられる模試はありません。<Link
+            href="/learn"
+            class="text-blue-700 dark:text-blue-300"
+            >単元で練習する →</Link
+        >
+    </p>
     <div class="space-y-4">
         <section
             v-for="exam in exams"
@@ -91,7 +116,11 @@ function start(exam: Exam, mode: 'standard' | 'compressed') {
                         <span
                             class="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-sky-950 dark:text-sky-300"
                             >{{
-                                exam.attempt_count === 0 ? '初回' : '再受験'
+                                exam.active_attempt_id
+                                    ? '受験中'
+                                    : exam.attempt_count === 0
+                                      ? '初回'
+                                      : '再受験'
                             }}</span
                         >
                     </div>
@@ -149,19 +178,66 @@ function start(exam: Exam, mode: 'standard' | 'compressed') {
             >
             <div v-else class="grid grid-cols-2 gap-3">
                 <button
-                    :disabled="starting === exam.id"
+                    :disabled="starting !== null"
                     class="flex items-center justify-center gap-1 rounded-md bg-[#2864f0] py-3 text-sm font-semibold text-white shadow-sm active:shadow-none"
-                    @click="start(exam, 'standard')"
+                    @click="choose(exam, 'standard')"
                 >
-                    <Play class="size-4" />120分</button
+                    <Play class="size-4" />本番形式 120分</button
                 ><button
-                    :disabled="starting === exam.id"
-                    class="flex items-center justify-center gap-1 rounded-md bg-sky-400 py-3 text-sm font-semibold text-white shadow-sm shadow-sky-500 active:shadow-none"
-                    @click="start(exam, 'compressed')"
+                    :disabled="starting !== null"
+                    class="flex items-center justify-center gap-1 rounded-md border border-blue-300 py-3 text-sm font-semibold text-blue-800 active:shadow-none dark:text-blue-200"
+                    @click="choose(exam, 'compressed')"
                 >
                     <Gauge class="size-4" />短縮版（90分）
                 </button>
             </div>
         </section>
     </div>
+    <dialog
+        ref="confirmStart"
+        @cancel="starting !== null && $event.preventDefault()"
+        aria-labelledby="start-title"
+        class="m-auto w-[min(92vw,28rem)] rounded-2xl bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-950/50 dark:bg-slate-900 dark:text-white"
+    >
+        <div v-if="selected">
+            <p class="text-sm font-semibold text-blue-700 dark:text-blue-300">
+                {{ selected.name }}
+            </p>
+            <h2 id="start-title" class="mt-2 text-xl font-bold">
+                {{
+                    duration === 'standard' ? selected.time_limit_minutes : 90
+                }}分の模試を始めますか？
+            </h2>
+            <p class="my-3 text-sm leading-6">
+                開始すると、画面を閉じても時間が進みます。解答は自動保存され、時間切れで採点されます。
+            </p>
+            <p
+                class="rounded-xl bg-amber-50 p-3 text-sm leading-6 text-amber-950"
+            >
+                {{
+                    selected.attempt_count
+                        ? '再受験は合格の目安に含まれません。'
+                        : duration === 'compressed'
+                          ? '初回に90分を選ぶと、この回はあとで120分で受け直しても初見の合格判定には使えません。'
+                          : '合格の目安には、異なる模試2回の初回120分の結果を使います。'
+                }}
+            </p>
+            <div class="mt-5 flex gap-3">
+                <button
+                    class="flex-1 rounded-xl border py-3"
+                    :disabled="starting !== null"
+                    @click="confirmStart?.close()"
+                >
+                    選び直す
+                </button>
+                <button
+                    class="flex-1 rounded-xl bg-blue-700 py-3 font-semibold text-white"
+                    :disabled="starting !== null"
+                    @click="start(selected, duration)"
+                >
+                    {{ starting !== null ? '開始中…' : '開始する' }}
+                </button>
+            </div>
+        </div>
+    </dialog>
 </template>

@@ -60,52 +60,16 @@ const unitClasses = {
 
 <template>
     <Head title="学習" />
-    <Link
-        v-if="payrollLab"
-        href="/learn/payroll"
-        class="mb-5 flex items-center justify-between rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm text-teal-900 dark:border-teal-800 dark:bg-teal-950 dark:text-teal-100"
-        ><span
-            ><strong class="block text-base">給与実務トレーニング</strong
-            >16章で学び、架空の会社の給与を締めよう</span
-        ><span aria-hidden="true">→</span></Link
-    >
-
     <template v-if="curriculum">
         <p class="mb-1 text-xs font-bold text-[#285ac8]">
-            合格まで、ひとつずつ
+            2級対策 ・ 1回1〜5問
         </p>
         <h1 class="text-xl font-semibold text-gray-800 dark:text-gray-100">
             {{ course.name }}
         </h1>
-        <p class="mt-2 text-sm leading-6 text-gray-500">
-            例を見る → 手助けつきで練習 → 自力で確認 →
-            日を空けて復習。1回1〜5問で進めます。
+        <p class="my-3 text-sm leading-6 text-gray-600 dark:text-gray-300">
+            例題で解き方を確認したら、自分で解いてみましょう。
         </p>
-        <div
-            class="my-5 grid grid-cols-3 gap-2 rounded-xl border border-blue-100 bg-white p-4 text-center dark:border-gray-800 dark:bg-gray-900"
-        >
-            <div>
-                <p class="text-xl font-bold text-[#285ac8]">
-                    {{ curriculum.passed_count
-                    }}<span class="text-xs text-gray-400">
-                        / {{ curriculum.module_count }}</span
-                    >
-                </p>
-                <p class="mt-1 text-[11px] text-gray-500">自力で確認</p>
-            </div>
-            <div>
-                <p class="text-xl font-bold text-emerald-600">
-                    {{ curriculum.retained_count }}
-                </p>
-                <p class="mt-1 text-[11px] text-gray-500">後日も解けた</p>
-            </div>
-            <div>
-                <p class="text-xl font-bold text-amber-600">
-                    {{ curriculum.due_count }}
-                </p>
-                <p class="mt-1 text-[11px] text-gray-500">今日の単元復習</p>
-            </div>
-        </div>
         <p
             v-if="curriculum.unavailable_count || !curriculum.module_count"
             class="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-200"
@@ -133,8 +97,8 @@ const unitClasses = {
                     curriculum.next.needs_support
                         ? '例に戻って、もう一度確かめよう'
                         : curriculum.next.phase === 'guided'
-                          ? 'まず例を1つ。覚える前に意味をつかもう'
-                          : '手助けを閉じて、別の問題に挑戦'
+                          ? '例題を見て練習する →'
+                          : 'ヒントなしで解いてみる →'
                 }}
             </p>
         </Link>
@@ -144,6 +108,42 @@ const unitClasses = {
             class="mb-5 block rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm font-bold text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200"
             >↻ 日を空けて確認する：{{ curriculum.review.name }}</Link
         >
+        <Link
+            v-if="payrollLab"
+            href="/learn/payroll"
+            class="mb-5 flex items-center justify-between rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm text-teal-900 dark:border-teal-800 dark:bg-teal-950 dark:text-teal-100"
+            ><span
+                ><strong class="block text-base">給与実務トレーニング</strong
+                >16章で学び、架空の会社の給与を締めよう</span
+            ><span aria-hidden="true">→</span></Link
+        >
+
+        <div
+            class="my-5 grid grid-cols-3 gap-2 rounded-xl border border-blue-100 bg-white p-4 text-center dark:border-gray-800 dark:bg-gray-900"
+        >
+            <div>
+                <p class="text-xl font-bold text-[#285ac8]">
+                    {{ curriculum.passed_count
+                    }}<span class="text-xs text-gray-600 dark:text-gray-300">
+                        / {{ curriculum.module_count }}</span
+                    >
+                </p>
+                <p class="mt-1 text-xs text-gray-500">自力で確認</p>
+            </div>
+            <div>
+                <p class="text-xl font-bold text-emerald-600">
+                    {{ curriculum.retained_count }}
+                </p>
+                <p class="mt-1 text-xs text-gray-500">後日も解けた</p>
+            </div>
+            <div>
+                <p class="text-xl font-bold text-amber-600">
+                    {{ curriculum.due_count }}
+                </p>
+                <p class="mt-1 text-xs text-gray-500">今日の単元復習</p>
+            </div>
+        </div>
+        <h2 class="text-lg font-bold">単元から選ぶ</h2>
         <div class="mt-5 space-y-3">
             <details
                 v-for="(section, sectionIndex) in curriculum.sections"
@@ -195,7 +195,7 @@ const unitClasses = {
                                     >教材の確認中</span
                                 >
                             </p>
-                            <p class="mt-1 text-[11px] text-gray-500">
+                            <p class="mt-1 text-xs text-gray-500">
                                 {{
                                     module.method === 'remember'
                                         ? '覚える条件を整理'
@@ -205,7 +205,7 @@ const unitClasses = {
                                 }}
                                 · 今回{{ module.session_question_count }}問
                             </p>
-                            <div class="mt-2 flex flex-wrap gap-1 text-[10px]">
+                            <div class="mt-2 flex flex-wrap gap-1 text-xs">
                                 <span
                                     class="rounded-full bg-gray-100 px-2 py-0.5 text-gray-500 dark:bg-gray-800"
                                     :class="
@@ -246,7 +246,7 @@ const unitClasses = {
                                     module.prerequisite_names.length &&
                                     !module.passed
                                 "
-                                class="mt-2 text-[10px] text-gray-400"
+                                class="mt-2 text-xs text-gray-600 dark:text-gray-300"
                             >
                                 先に「{{
                                     module.prerequisite_names[0]
@@ -275,7 +275,9 @@ const unitClasses = {
         <h1 class="mb-1 text-xl font-semibold text-gray-700 dark:text-gray-200">
             {{ course.name }}
         </h1>
-        <p class="mb-5 text-sm text-gray-500 dark:text-gray-400">
+        <p
+            class="mb-5 text-sm text-gray-500 dark:text-gray-300 dark:text-gray-600"
+        >
             まず重要問題{{
                 coreQuestionCount
             }}問に取り組み、その後に追加問題へ進みます（全{{
@@ -319,11 +321,13 @@ const unitClasses = {
                             {{ unit.name }}
                             <span
                                 v-if="unit.is_advanced"
-                                class="ml-1 rounded-sm bg-amber-50 px-2 py-0.5 text-[10px] text-amber-800 dark:bg-amber-950 dark:text-amber-200"
+                                class="ml-1 rounded-sm bg-amber-50 px-2 py-0.5 text-xs text-amber-800 dark:bg-amber-950 dark:text-amber-200"
                                 >発展</span
                             >
                         </h2>
-                        <p class="text-xs text-gray-500 dark:text-gray-400">
+                        <p
+                            class="text-xs text-gray-500 dark:text-gray-300 dark:text-gray-600"
+                        >
                             {{ unit.description }}
                         </p>
                     </div>
@@ -359,7 +363,9 @@ const unitClasses = {
                                 >
                                     {{ lesson.name }}
                                 </p>
-                                <p class="text-xs text-gray-400">
+                                <p
+                                    class="text-xs text-gray-600 dark:text-gray-300"
+                                >
                                     重要問題 {{ lesson.core_seen_count }}/{{
                                         lesson.core_question_count
                                     }}問 · 1回{{
@@ -380,7 +386,7 @@ const unitClasses = {
                         </div>
 
                         <div
-                            class="shrink-0 text-right text-[11px] font-bold text-gray-400"
+                            class="shrink-0 text-right text-xs font-bold text-gray-600 dark:text-gray-300"
                         >
                             <p>重要問題 {{ lesson.core_coverage_percent }}%</p>
                             <p

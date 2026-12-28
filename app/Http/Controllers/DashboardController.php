@@ -32,7 +32,8 @@ class DashboardController extends Controller
                         ? substr((string) $user->reminder_time, 0, 5)
                         : '20:00',
                     'reminder_enabled' => $user->reminder_enabled,
-                    'exam_date' => $user->exam_date?->toDateString() ?? '2026-11-22',
+                    'exam_date' => $user->exam_date?->isBefore(today()) ? null : $user->exam_date?->toDateString(),
+                    'today' => today()->toDateString(),
                 ],
             ]);
         }
@@ -168,7 +169,11 @@ class DashboardController extends Controller
                 'longest_streak' => $stat->longest_streak,
                 'streak_freezes' => $stat->streak_freezes,
                 'review_due' => $reviewDue,
-                'days_to_exam' => (int) today()->diffInDays($user->exam_date ?? '2026-11-22', false),
+                'days_to_exam' => $user->exam_date ? (int) today()->diffInDays($user->exam_date, false) : null,
+                'payroll_lab' => app()->environment(['local', 'testing']),
+                'next_module' => $nextModule === null ? null : [
+                    'name' => $nextModule['name'], 'goal' => $nextModule['goal'], 'count' => $nextModule['session_question_count'],
+                ],
                 'total_questions' => $totalQuestions,
                 'seen_questions' => $seenQuestions,
                 'mastered_questions' => $masteredQuestions,

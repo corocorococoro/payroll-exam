@@ -5,8 +5,8 @@ export type Stats = {
     today_xp: number;
     goal_met: boolean;
     daily_goal: number;
-    exam_date: string;
-    days_to_exam: number;
+    exam_date: string | null;
+    days_to_exam: number | null;
     xp_progress: XpProgress;
 };
 

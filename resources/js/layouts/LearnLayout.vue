@@ -68,7 +68,9 @@ const isActive = (matches: string[]) =>
 </script>
 
 <template>
-    <div class="flex min-h-dvh flex-col bg-[#f7f8fb] dark:bg-gray-950">
+    <div
+        class="learning-shell flex min-h-dvh flex-col bg-[#f7f8fb] dark:bg-gray-950"
+    >
         <!-- ヘッダー: 連続記録 / XP / 試験までの日数 -->
         <header
             class="sticky top-0 z-20 border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
@@ -109,7 +111,10 @@ const isActive = (matches: string[]) =>
                         💎 {{ stats.total_xp }}
                     </span>
                     <span
-                        v-if="stats.days_to_exam >= 0"
+                        v-if="
+                            stats.days_to_exam !== null &&
+                            stats.days_to_exam >= 0
+                        "
                         class="rounded-sm bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300"
                         title="試験日まで"
                     >
@@ -118,7 +123,11 @@ const isActive = (matches: string[]) =>
                 </div>
 
                 <span
-                    v-if="stats && stats.days_to_exam >= 0"
+                    v-if="
+                        stats &&
+                        stats.days_to_exam !== null &&
+                        stats.days_to_exam >= 0
+                    "
                     class="shrink-0 rounded-full bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-600 md:hidden dark:bg-rose-950 dark:text-rose-300"
                     title="試験日まで"
                 >
@@ -133,6 +142,7 @@ const isActive = (matches: string[]) =>
                     v-for="tab in tabs"
                     :key="`desktop-${tab.href}`"
                     :href="tab.href"
+                    :aria-current="isActive(tab.matches) ? 'page' : undefined"
                     class="flex items-center gap-2 border-b-4 px-5 py-3 text-sm font-semibold transition-colors"
                     :class="
                         isActive(tab.matches)
@@ -148,7 +158,7 @@ const isActive = (matches: string[]) =>
 
         <!-- 今日の目標進捗バー -->
         <div
-            v-if="stats"
+            v-if="stats && !page.url.startsWith('/learn/payroll')"
             class="border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
         >
             <div class="mx-auto max-w-6xl px-4 py-2.5 sm:px-6">
@@ -201,6 +211,7 @@ const isActive = (matches: string[]) =>
 
         <!-- ボトムタブナビ（モバイルファースト） -->
         <nav
+            aria-label="メインナビゲーション"
             class="fixed inset-x-0 bottom-0 z-20 border-t border-gray-200 bg-white/95 backdrop-blur md:hidden dark:border-gray-800 dark:bg-gray-900/95"
             style="padding-bottom: env(safe-area-inset-bottom)"
         >
@@ -209,7 +220,8 @@ const isActive = (matches: string[]) =>
                     v-for="tab in tabs"
                     :key="tab.href"
                     :href="tab.href"
-                    class="flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-bold transition-colors"
+                    :aria-current="isActive(tab.matches) ? 'page' : undefined"
+                    class="flex flex-1 flex-col items-center gap-0.5 py-2 text-xs font-bold transition-colors"
                     :class="
                         isActive(tab.matches)
                             ? 'text-[#285ac8]'

@@ -20,6 +20,7 @@ import { useLearningRewards } from '@/composables/useLearningRewards';
 import { useXpProgress } from '@/composables/useXpProgress';
 import { postJson } from '@/lib/api';
 import { formatReviewDate } from '@/lib/date';
+import { normalizeAnswer } from '@/lib/normalizeAnswer';
 import type {
     AnswerResult,
     LessonComplete,
@@ -95,9 +96,13 @@ const progress = computed(() =>
 const canCheck = computed(() =>
     current.value?.type === 'choice'
         ? selectedChoice.value !== null
-        : numericInput.value.trim() !== '',
+        : normalizeAnswer(numericInput.value) !== '',
 );
 
+function begin() {
+    started.value = true;
+    window.scrollTo(0, 0);
+}
 async function check() {
     if (
         !current.value ||
@@ -117,7 +122,7 @@ async function check() {
         const answer =
             current.value.type === 'choice'
                 ? selectedChoice.value!
-                : numericInput.value.trim();
+                : normalizeAnswer(numericInput.value);
         const res = await postJson<AnswerResult>('/answers', {
             question_id: current.value.id,
             answer,
@@ -131,6 +136,11 @@ async function check() {
         });
 
         result.value = res;
+        requestAnimationFrame(() =>
+            document
+                .querySelector('.learning-feedback')
+                ?.scrollIntoView({ block: 'start' }),
+        );
 
         if (props.study) {
             answeredIds.value.push(current.value.id);
@@ -174,6 +184,7 @@ async function next() {
     selectedChoice.value = null;
     numericInput.value = '';
     result.value = null;
+    window.scrollTo(0, 0);
     support.value = null;
 }
 
@@ -606,7 +617,7 @@ const accuracy = computed(() =>
                 </div>
                 <button
                     class="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-[#2864f0] py-3 font-semibold text-white shadow-sm hover:bg-[#285ac8]"
-                    @click="started = true"
+                    @click="begin"
                 >
                     {{
                         study
@@ -651,8 +662,8 @@ const accuracy = computed(() =>
             </header>
 
             <main
-                class="mx-auto w-full max-w-2xl flex-1 px-4 py-5"
-                :class="{ 'pb-56': result }"
+                class="mx-auto w-full max-w-2xl flex-1 px-4 pt-5 pb-28"
+                :class="{ '!pb-4': result }"
             >
                 <p class="mb-1 text-xs font-bold text-gray-400">
                     {{ lesson.unit_name }} / {{ lesson.name }}
@@ -664,6 +675,9 @@ const accuracy = computed(() =>
                 >
                     <p class="text-sm text-gray-600 dark:text-gray-300">
                         すべて解答済みです。結果を確認しましょう。
+                    </p>
+                    <p v-if="errorMessage" role="alert" class="text-rose-700">
+                        {{ errorMessage }}
                     </p>
                     <button
                         :disabled="finishing"
@@ -739,6 +753,7 @@ const accuracy = computed(() =>
                         <button
                             v-for="choice in current.choices"
                             :key="choice.key"
+                            :aria-pressed="selectedChoice === choice.key"
                             :disabled="result !== null || checking"
                             :class="[
                                 'flex items-start gap-3 rounded-md border bg-white p-3.5 text-left text-sm font-medium transition dark:bg-gray-900',
@@ -797,6 +812,7 @@ const accuracy = computed(() =>
 
                     <p
                         v-if="errorMessage"
+                        role="alert"
                         class="text-sm font-bold text-rose-500"
                     >
                         {{ errorMessage }}
@@ -807,12 +823,16 @@ const accuracy = computed(() =>
             <!-- 下部バー: チェック / フィードバック -->
             <div
                 v-if="!allAnswered || result"
-                class="fixed inset-x-0 bottom-0 z-10"
+                :class="
+                    result
+                        ? 'mx-auto w-full max-w-2xl'
+                        : 'fixed inset-x-0 bottom-0 z-10'
+                "
             >
                 <div
                     v-if="result"
                     :class="[
-                        'learning-feedback border-t-4',
+                        'learning-feedback scroll-mt-24 rounded-2xl border-t-4',
                         result.correct
                             ? 'border-emerald-300 bg-emerald-50 dark:bg-emerald-950'
                             : 'border-rose-300 bg-rose-50 dark:bg-rose-950',
@@ -946,8 +966,8 @@ const accuracy = computed(() =>
                             :class="[
                                 'w-full rounded-md py-3 font-semibold text-white transition active:shadow-none',
                                 result.correct
-                                    ? 'bg-emerald-400 shadow-sm shadow-emerald-500 hover:bg-emerald-500'
-                                    : 'bg-rose-400 shadow-sm shadow-rose-500 hover:bg-rose-500',
+                                    ? 'bg-emerald-700 shadow-sm shadow-emerald-500 hover:bg-emerald-500'
+                                    : 'bg-rose-700 shadow-sm shadow-rose-500 hover:bg-rose-500',
                             ]"
                             :disabled="finishing"
                             @click="next"
@@ -963,7 +983,7 @@ const accuracy = computed(() =>
                 >
                     <div class="mx-auto max-w-2xl p-4">
                         <button
-                            class="w-full rounded-md bg-sky-400 py-3 font-semibold text-white shadow-sm shadow-sky-500 transition hover:bg-sky-500 active:shadow-none disabled:opacity-40 disabled:shadow-none"
+                            class="w-full rounded-md bg-blue-700 py-3 font-semibold text-white shadow-sm shadow-sky-500 transition hover:bg-sky-500 active:shadow-none disabled:opacity-40 disabled:shadow-none"
                             :disabled="!canCheck || checking || loadingSupport"
                             @click="check"
                         >
