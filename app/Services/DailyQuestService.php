@@ -4,9 +4,7 @@ namespace App\Services;
 
 use App\Enums\AttemptContext;
 use App\Models\DailyQuest;
-use App\Models\Question;
 use App\Models\User;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
 class DailyQuestService
@@ -15,13 +13,7 @@ class DailyQuestService
     public function ensureToday(User $user): Collection
     {
         if (! $user->dailyQuests()->whereDate('date', today())->exists()) {
-            $reviewDue = $user->reviewItems()
-                ->whereDate('due_date', '<=', today())
-                ->whereHas('question', function (Builder $query): void {
-                    /** @var Builder<Question> $query */
-                    $query->published();
-                })
-                ->count();
+            $reviewDue = $user->reviewItems()->dueForStudy()->count();
 
             $thirdQuest = $reviewDue > 0
                 ? ['quest_type' => 'review_correct', 'target' => min(3, $reviewDue), 'xp_reward' => 15]

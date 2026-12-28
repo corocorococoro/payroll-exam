@@ -16,7 +16,8 @@ const props = defineProps<{
         daily_goal: number;
         reminder_time: string;
         reminder_enabled: boolean;
-        exam_date: string;
+        exam_date: string | null;
+        today: string;
     };
 }>();
 
@@ -52,11 +53,16 @@ function submit() {
             daily_goal: dailyGoal.value,
             reminder_enabled: reminderEnabled.value,
             reminder_time: reminderEnabled.value ? reminderTime.value : null,
-            exam_date: examDate.value,
+            exam_date: examDate.value || null,
         },
         {
             onError: (value) => {
                 errors.value = value;
+                step.value = value.daily_goal
+                    ? 1
+                    : value.reminder_time || value.reminder_enabled
+                      ? 2
+                      : 3;
             },
             onFinish: () => {
                 processing.value = false;
@@ -76,11 +82,13 @@ function submit() {
         >
             <div class="mb-4 flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-semibold text-[#2864f0]">初回設定</p>
+                    <p class="text-xs font-semibold text-[#2864f0]">
+                        初回設定 ・ {{ step }} / 3
+                    </p>
                     <h1
                         class="text-xl font-semibold text-gray-700 dark:text-gray-100"
                     >
-                        学習プランを設定
+                        毎日の学習ペース
                     </h1>
                 </div>
                 <Kyuchan
@@ -109,10 +117,10 @@ function submit() {
                         <h2
                             class="font-semibold text-gray-700 dark:text-gray-100"
                         >
-                            1日のXP目標
+                            どれくらい練習しますか？
                         </h2>
-                        <p class="text-xs text-gray-400">
-                            学習時間の目安から選んでください
+                        <p class="text-sm text-gray-600 dark:text-gray-300">
+                            時間は目安です。目標はあとで変更できます。
                         </p>
                     </div>
                 </div>
@@ -120,6 +128,7 @@ function submit() {
                     <button
                         v-for="goal in goals"
                         :key="goal.value"
+                        :aria-pressed="dailyGoal === goal.value"
                         :class="[
                             'rounded-md border p-4 text-left transition',
                             dailyGoal === goal.value
@@ -134,10 +143,10 @@ function submit() {
                             {{ goal.label }}
                         </p>
                         <p class="text-xl font-semibold text-[#285ac8]">
-                            {{ goal.value }} XP
-                        </p>
-                        <p class="text-[11px] text-gray-400">
                             {{ goal.note }}
+                        </p>
+                        <p class="text-xs text-gray-600 dark:text-gray-300">
+                            目標 {{ goal.value }} XP
                         </p>
                     </button>
                 </div>
@@ -152,7 +161,7 @@ function submit() {
                         >
                             学習のお知らせ
                         </h2>
-                        <p class="text-xs text-gray-400">
+                        <p class="text-sm text-gray-600 dark:text-gray-300">
                             お知らせを受け取る時刻を設定します
                         </p>
                     </div>
@@ -193,22 +202,24 @@ function submit() {
                         <h2
                             class="font-semibold text-gray-700 dark:text-gray-100"
                         >
-                            試験日
+                            試験日（任意）
                         </h2>
-                        <p class="text-xs text-gray-400">
+                        <p class="text-sm text-gray-600 dark:text-gray-300">
                             ホームに試験までの日数を表示します
                         </p>
                     </div>
                 </div>
                 <input
                     v-model="examDate"
+                    :min="defaults.today"
+                    aria-label="試験日"
                     type="date"
                     class="w-full rounded-md border border-rose-100 bg-rose-50 px-4 py-4 text-lg font-semibold text-gray-700 dark:border-rose-900 dark:bg-rose-950 dark:text-gray-100"
                 />
                 <p
                     class="mt-3 rounded-md bg-amber-50 p-3 text-xs leading-relaxed text-amber-700 dark:bg-amber-950 dark:text-amber-300"
                 >
-                    2026年11月22日の2級試験を初期値にしています。別日程の場合は変更できます。
+                    未定なら空欄で始められます。学習設定からいつでも変更できます。
                 </p>
                 <p
                     v-if="errors.exam_date"
@@ -218,10 +229,18 @@ function submit() {
                 </p>
             </section>
 
+            <p
+                v-if="errors.daily_goal || errors.reminder_enabled"
+                role="alert"
+                class="mt-3 text-sm text-rose-700"
+            >
+                {{ errors.daily_goal || errors.reminder_enabled }}
+            </p>
             <div class="mt-7 flex gap-3">
                 <button
                     v-if="step > 1"
                     class="flex items-center rounded-md border border-gray-200 px-4 py-3 font-bold text-gray-500 dark:border-gray-700"
+                    :disabled="processing"
                     @click="step--"
                 >
                     <ChevronLeft class="size-4" />戻る
@@ -235,7 +254,7 @@ function submit() {
                 </button>
                 <button
                     v-else
-                    class="flex-1 rounded-md bg-emerald-400 py-3 font-semibold text-white shadow-sm shadow-emerald-500 active:shadow-none disabled:opacity-50"
+                    class="flex-1 rounded-md bg-emerald-700 py-3 font-semibold text-white shadow-sm shadow-emerald-500 active:shadow-none disabled:opacity-50"
                     :disabled="processing"
                     @click="submit"
                 >

@@ -54,7 +54,7 @@ import Kyuchan from '@/components/Kyuchan.vue';
                             ログイン
                         </Link>
                         <Link href="/register" class="vibes-button-primary">
-                            無料ではじめる
+                            新規登録
                         </Link>
                     </template>
                 </nav>
@@ -72,14 +72,15 @@ import Kyuchan from '@/components/Kyuchan.vue';
                         2026年度・給与計算実務能力検定2級対応
                     </p>
                     <h1
-                        class="text-4xl leading-tight font-bold tracking-tight text-[#323232] sm:text-5xl dark:text-white"
+                        class="text-[clamp(1.45rem,6.4vw,2.3rem)] leading-tight font-bold tracking-tight text-[#323232] sm:text-[clamp(1.7rem,3.5vw,2.75rem)] dark:text-white"
                     >
-                        毎日ひと区切り。<br />合格まで、迷わない。
+                        給与明細の「なぜ？」を<br />ひとつずつ解こう。
                     </h1>
                     <p
                         class="mt-5 max-w-2xl text-base leading-8 text-gray-600 dark:text-gray-300"
                     >
-                        労働法、給与計算、税、社会保険を短いレッスンで積み上げ、忘れた問題は自動で復習。40問の模擬試験まで、一つの流れで学べます。
+                        残業代はいくら？ 手取りが変わったのはなぜ？
+                        短い練習で計算の手順を学び、2級の模試で力を試せます。
                     </p>
                     <div class="mt-8 flex flex-wrap gap-3">
                         <Link
@@ -131,9 +132,11 @@ import Kyuchan from '@/components/Kyuchan.vue';
                         class="absolute top-6 left-6 rounded-sm border border-gray-200 bg-white px-4 py-3 shadow-xs dark:border-gray-700 dark:bg-gray-800"
                     >
                         <p class="text-xs font-bold text-gray-400">
-                            今日の目標
+                            最初のレッスン
                         </p>
-                        <p class="text-lg font-bold text-[#285ac8]">20 XP</p>
+                        <p class="text-lg font-bold text-[#285ac8]">
+                            給与明細の見方
+                        </p>
                     </div>
                     <Kyuchan mood="clap" effect="confetti" :size="190" />
                     <div
@@ -157,7 +160,7 @@ import Kyuchan from '@/components/Kyuchan.vue';
                         <BookOpen class="mb-4 size-7 text-[#2864f0]" />
                         <h2 class="font-semibold">短く、毎日続けられる</h2>
                         <p class="mt-2 text-sm leading-6 text-gray-500">
-                            問題バンクを一気に解かず、毎回最大10問のレッスンで理解と習慣を積み上げます。
+                            例題で手順を確認したら、自分で解いてみましょう。間違えたところは解説で確認できます。
                         </p>
                     </article>
                     <article

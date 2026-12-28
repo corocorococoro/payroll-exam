@@ -14,7 +14,7 @@ class OnboardingController extends Controller
             'daily_goal' => ['required', 'integer', Rule::in([10, 20, 30, 50])],
             'reminder_enabled' => ['required', 'boolean'],
             'reminder_time' => ['nullable', 'required_if:reminder_enabled,true', 'date_format:H:i'],
-            'exam_date' => ['required', 'date', 'after_or_equal:today'],
+            'exam_date' => ['present', 'nullable', 'date', 'after_or_equal:today'],
         ]);
 
         $request->user()->update([

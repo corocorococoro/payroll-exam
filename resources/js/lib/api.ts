@@ -12,9 +12,11 @@ async function requestJson<T>(
     method: 'POST' | 'PATCH',
     url: string,
     body: Record<string, unknown>,
+    signal?: AbortSignal,
 ): Promise<T> {
     const response = await fetch(url, {
         method,
+        signal,
         credentials: 'same-origin',
         headers: {
             'Content-Type': 'application/json',
@@ -44,6 +46,7 @@ export async function postJson<T>(
 export async function patchJson<T>(
     url: string,
     body: Record<string, unknown>,
+    signal?: AbortSignal,
 ): Promise<T> {
-    return requestJson<T>('PATCH', url, body);
+    return requestJson<T>('PATCH', url, body, signal);
 }

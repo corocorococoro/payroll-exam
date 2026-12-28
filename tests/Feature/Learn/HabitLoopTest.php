@@ -64,6 +64,14 @@ test('ダッシュボードに習慣ループの集計を表示する', function
             ->component('Dashboard')
             ->where('summary.today_xp', 20)
             ->where('summary.current_streak', 3)
+            ->missing('heatmap')->missing('accuracy_by_unit')->missing('quests')
+        );
+    $this->get('/my-page')->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->component('MyPage')
+            ->where('summary.total_xp', 80)
+            ->where('summary.current_streak', 3)
+            ->has('quests', 3)
             ->has('heatmap', 84)
             ->has('accuracy_by_unit', 5)
             ->missing('season'),

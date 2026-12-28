@@ -9,7 +9,6 @@ use App\Models\MockExam;
 use App\Models\Question;
 use App\Models\ReferenceSheet;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
 class ContentAuditService
@@ -374,8 +373,8 @@ class ContentAuditService
     }
 
     /**
-     * @param  Builder<Model>  $questions
-     * @return Builder<Model>
+     * @param  Builder<Question>  $questions
+     * @return Builder<Question>
      */
     private function publishableQuestions(Builder $questions): Builder
     {

@@ -20,7 +20,8 @@ class LearningController extends Controller
                 'reminder_time' => $request->user()->reminder_time !== null
                     ? substr((string) $request->user()->reminder_time, 0, 5)
                     : '20:00',
-                'exam_date' => $request->user()->exam_date?->toDateString() ?? '2026-11-22',
+                'exam_date' => $request->user()->exam_date?->toDateString(),
+                'today' => today()->toDateString(),
                 'sound_enabled' => $request->user()->sound_enabled,
             ],
         ]);
@@ -32,7 +33,7 @@ class LearningController extends Controller
             'daily_goal' => ['required', 'integer', Rule::in([10, 20, 30, 50])],
             'reminder_enabled' => ['required', 'boolean'],
             'reminder_time' => ['nullable', 'required_if:reminder_enabled,true', 'date_format:H:i'],
-            'exam_date' => ['required', 'date', 'after_or_equal:today'],
+            'exam_date' => ['present', 'nullable', 'date', Rule::when($request->input('exam_date') !== $request->user()->exam_date?->toDateString(), 'after_or_equal:today')],
             'sound_enabled' => ['required', 'boolean'],
         ]);
 

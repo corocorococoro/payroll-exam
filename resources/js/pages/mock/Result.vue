@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
 import { ChevronDown, ChevronUp, RotateCcw, Trophy } from '@lucide/vue';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import Kyuchan from '@/components/Kyuchan.vue';
 import ReferenceSheetsModal from '@/components/ReferenceSheetsModal.vue';
 import type { Choice, ReferenceSheetData } from '@/types';
@@ -34,7 +34,7 @@ type Remediation = {
     missed_points: number;
     href: string;
 };
-defineProps<{
+const props = defineProps<{
     result: {
         id: number;
         exam_name: string;
@@ -52,6 +52,8 @@ defineProps<{
     review: Review[];
     reference_sheets: ReferenceSheetData[];
 }>();
+const missed = computed(() => props.review.filter((q) => !q.correct));
+const onlyMissed = ref(missed.value.length > 0);
 const open = ref<number[]>([]);
 const sheetsOpen = ref(false);
 function toggle(position: number) {
@@ -164,7 +166,7 @@ function toggle(position: number) {
         ><Link
             href="/review"
             class="rounded-md bg-[#2864f0] py-3 text-center text-sm font-semibold text-white"
-            >模試で間違えた問題を復習</Link
+            >今日の復習へ</Link
         >
     </div>
     <section class="mt-6">
@@ -178,9 +180,16 @@ function toggle(position: number) {
         <h2 class="mb-3 text-lg font-semibold text-gray-700 dark:text-gray-100">
             問題ごとの見直し
         </h2>
+        <label v-if="missed.length" class="mb-4 flex items-center gap-2 text-sm"
+            ><input
+                type="checkbox"
+                class="size-5"
+                v-model="onlyMissed"
+            />間違い・未回答だけ表示（{{ missed.length }}問）</label
+        >
         <div class="space-y-2">
             <article
-                v-for="item in review"
+                v-for="item in onlyMissed ? missed : review"
                 :key="item.position"
                 :class="[
                     'rounded-md border bg-white dark:bg-gray-900',
@@ -191,6 +200,7 @@ function toggle(position: number) {
             >
                 <button
                     class="flex w-full items-center gap-3 p-3 text-left"
+                    :aria-expanded="open.includes(item.position)"
                     @click="toggle(item.position)"
                 >
                     <span

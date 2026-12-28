@@ -53,6 +53,7 @@ class StudyController extends Controller
                 'slug' => $module->slug, 'phase' => $run['phase'], 'method' => $module->method,
                 'memory_tip' => $run['phase'] === 'guided' ? $module->memory_tip : null,
                 'example' => $run['phase'] === 'guided' ? $this->example($module) : null,
+                'support_used' => $run['hinted_ids'] !== [],
                 'answered_ids' => $attempts->pluck('question_id')->all(),
                 'correct_count' => $attempts->where('is_correct', true)->count(),
                 'earned_xp' => $attempts->sum('xp_earned'),
