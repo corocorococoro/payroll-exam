@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Question;
 use App\Models\ReferenceSheet;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -15,12 +13,7 @@ class ReviewController extends Controller
 
     public function __invoke(Request $request): Response
     {
-        $query = $request->user()->reviewItems()
-            ->whereDate('due_date', '<=', today())
-            ->whereHas('question', function (Builder $query): void {
-                /** @var Builder<Question> $query */
-                $query->published();
-            })
+        $query = $request->user()->reviewItems()->dueForStudy()
             ->with('question.unit')
             ->orderBy('due_date')
             ->orderByDesc('lapses');

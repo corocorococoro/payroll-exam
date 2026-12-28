@@ -108,6 +108,8 @@ test('ヒントで表示した例と同じ問題も自力正解へ含めない',
     [$module, $run] = openStudy($this->user, mode: 'check');
     actingAs($this->user)->postJson('/study/payslip/support', ['question_id' => $run['question_ids'][0], 'study_run_id' => $run['id']])->assertOk();
     expect(session("study_runs.{$module->id}.hinted_ids"))->toContain($module->example_question_id);
+    $this->get('/study/payslip')->assertInertia(fn ($page) => $page
+        ->where('study.support_used', true)->missing('study.hinted_ids'));
 });
 
 test('未回答の完了と配信外の問題と二重解答を拒否する', function () {

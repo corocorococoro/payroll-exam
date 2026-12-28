@@ -3,51 +3,24 @@
 namespace App\Http\Controllers;
 
 use App\Services\LearningCurriculumService;
+use App\Services\PayrollCatalog;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\File;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class PayrollLabController extends Controller
 {
-    /** @return array<string, array<string, mixed>> */
-    private function exercises(): array
-    {
-        // Drafts are never part of the approved question bank or the diagnostic score.
-        abort_unless(app()->environment(['local', 'testing']), 404);
-        $exercises = [];
-        foreach (['path', 'practice'] as $track) {
-            $items = File::json(database_path("seeders/data/payroll-{$track}.json"));
-            foreach ($items as $item) {
-                $exercises[$item['id']] = [
-                    'track' => $track,
-                    'revision' => hash('sha256', json_encode($item, JSON_THROW_ON_ERROR)),
-                    ...$item,
-                ];
-            }
-        }
-
-        return $exercises;
-    }
+    public function __construct(private readonly PayrollCatalog $catalog) {}
 
     public function show(Request $request, LearningCurriculumService $curriculum, ?string $exercise = null): Response
     {
-        $items = $this->exercises();
+        $items = $this->catalog->exercises();
         abort_if($exercise !== null && ! isset($items[$exercise]), 404);
-        $passed = DB::table('payroll_lab_passes')->where('user_id', $request->user()->id)
-            ->pluck('revision')->all();
-        $map = [];
-        foreach ($items as $item) {
-            $map[] = [
-                ...Arr::only($item, ['id', 'title', 'track', 'revision']),
-                'count' => count($item['tasks']),
-                'passed' => in_array($item['revision'], $passed, true),
-            ];
-        }
+        $map = $this->catalog->overview($request->user(), $items);
 
         $active = null;
         if ($exercise !== null) {
@@ -70,7 +43,7 @@ class PayrollLabController extends Controller
 
     public function grade(Request $request, string $exercise): JsonResponse
     {
-        $item = $this->exercises()[$exercise] ?? null;
+        $item = $this->catalog->exercises()[$exercise] ?? null;
         abort_if($item === null, 404);
         abort_unless($request->input('revision') === $item['revision'], 409, '教材が更新されました。ページを再読み込みしてください。');
         $rules = ['answers' => ['required', 'array', 'list', 'size:'.count($item['tasks'])]];

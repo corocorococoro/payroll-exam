@@ -37,6 +37,16 @@ class LessonController extends Controller
             ->sortBy(fn ($question) => array_search($question->id, $run['question_ids'], true))
             ->values();
 
+        // 完了・重複判定と同じ範囲で復元する。過去回や復習の解答は引き継がない。
+        $attempts = $request->user()->attempts()
+            ->where('lesson_id', $lesson->id)
+            ->where('context', 'lesson')
+            ->where('created_at', '>=', CarbonImmutable::parse($run['started_at']))
+            ->whereIn('question_id', $run['question_ids'])
+            ->orderBy('id')
+            ->get(['question_id', 'is_correct', 'xp_earned'])
+            ->unique('question_id');
+
         $runProgresses = $request->user()->questionProgresses()
             ->whereIn('question_id', $run['question_ids'])
             ->get()
@@ -61,6 +71,11 @@ class LessonController extends Controller
             ->get(['slug', 'name', 'content']);
 
         return Inertia::render('learn/Lesson', [
+            'resume' => [
+                'answered_ids' => $attempts->pluck('question_id')->values()->all(),
+                'correct_count' => $attempts->where('is_correct', true)->count(),
+                'earned_xp' => $attempts->sum('xp_earned'),
+            ],
             'lesson' => [
                 'id' => $lesson->id,
                 'name' => $lesson->name,

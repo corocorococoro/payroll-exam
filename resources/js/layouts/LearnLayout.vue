@@ -1,48 +1,29 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
 import {
-    BarChart3,
+    House,
     BookOpen,
     ClipboardCheck,
     RotateCcw,
-    Settings,
+    UserRound,
 } from '@lucide/vue';
 import { computed, watch } from 'vue';
 import { useXpProgress } from '@/composables/useXpProgress';
 import type { Stats } from '@/types';
-
 const page = usePage();
-const pageStats = computed(() => page.props.stats as Stats | null);
-const { progress: liveXp, sync: syncXp } = useXpProgress();
+const stats = computed(() => page.props.stats as Stats | null);
 
-watch(pageStats, (value) => syncXp(value?.xp_progress), { immediate: true });
-
-const stats = computed<Stats | null>(() => {
-    const value = pageStats.value;
-
-    if (!value || !liveXp.value) {
-        return value;
-    }
-
-    return {
-        ...value,
-        total_xp: liveXp.value.total_xp,
-        today_xp: liveXp.value.today_xp,
-        daily_goal: liveXp.value.daily_goal,
-        goal_met: liveXp.value.goal_met,
-        current_streak: liveXp.value.current_streak,
-        xp_progress: liveXp.value,
-    };
-});
+const { sync } = useXpProgress();
+watch(stats, (value) => sync(value?.xp_progress), { immediate: true });
 
 const tabs = [
     {
         href: '/dashboard',
         label: 'ホーム',
-        icon: BarChart3,
-        matches: ['/dashboard', '/league'],
+        icon: House,
+        matches: ['/dashboard'],
     },
-    { href: '/learn', label: '学習', icon: BookOpen, matches: ['/learn'] },
+    { href: '/learn', label: '学ぶ', icon: BookOpen, matches: ['/learn'] },
     {
         href: '/review',
         label: '復習',
@@ -56,10 +37,10 @@ const tabs = [
         matches: ['/mock-exams', '/mock-attempts'],
     },
     {
-        href: '/settings/profile',
-        label: '設定',
-        icon: Settings,
-        matches: ['/settings'],
+        href: '/my-page',
+        label: 'マイページ',
+        icon: UserRound,
+        matches: ['/my-page', '/settings', '/league'],
     },
 ];
 
@@ -71,7 +52,7 @@ const isActive = (matches: string[]) =>
     <div
         class="learning-shell flex min-h-dvh flex-col bg-[#f7f8fb] dark:bg-gray-950"
     >
-        <!-- ヘッダー: 連続記録 / XP / 試験までの日数 -->
+        <!-- ヘッダーと試験までの日数 -->
         <header
             class="sticky top-0 z-20 border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
         >
@@ -87,48 +68,14 @@ const isActive = (matches: string[]) =>
                     ><span>きゅーよ！</span></Link
                 >
 
-                <div
-                    v-if="stats"
-                    class="hidden items-center gap-3 text-sm font-bold md:flex"
-                >
-                    <span
-                        class="flex items-center gap-1"
-                        :class="
-                            stats.goal_met ? 'text-[#285ac8]' : 'text-gray-400'
-                        "
-                        :title="
-                            stats.current_streak > 0
-                                ? `${stats.current_streak}日連続で目標達成`
-                                : '今日の目標を達成すると連続記録が始まります'
-                        "
-                    >
-                        🔥 連続記録 {{ stats.current_streak }}日
-                    </span>
-                    <span
-                        class="flex items-center gap-1 text-[#285ac8]"
-                        :title="`合計 ${stats.total_xp} XP`"
-                    >
-                        💎 {{ stats.total_xp }}
-                    </span>
-                    <span
-                        v-if="
-                            stats.days_to_exam !== null &&
-                            stats.days_to_exam >= 0
-                        "
-                        class="rounded-sm bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300"
-                        title="試験日まで"
-                    >
-                        あと{{ stats.days_to_exam }}日
-                    </span>
-                </div>
-
                 <span
                     v-if="
                         stats &&
+                        !page.url.startsWith('/my-page') &&
                         stats.days_to_exam !== null &&
                         stats.days_to_exam >= 0
                     "
-                    class="shrink-0 rounded-full bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-600 md:hidden dark:bg-rose-950 dark:text-rose-300"
+                    class="shrink-0 rounded-full bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 dark:bg-rose-950 dark:text-rose-200 dark:text-rose-300"
                     title="試験日まで"
                 >
                     試験まで {{ stats.days_to_exam }}日
@@ -156,53 +103,6 @@ const isActive = (matches: string[]) =>
             </nav>
         </header>
 
-        <!-- 今日の目標進捗バー -->
-        <div
-            v-if="stats && !page.url.startsWith('/learn/payroll')"
-            class="border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
-        >
-            <div class="mx-auto max-w-6xl px-4 py-2.5 sm:px-6">
-                <div
-                    class="mb-2 flex items-center justify-between gap-3 text-xs font-bold md:hidden"
-                >
-                    <div class="flex items-center gap-4">
-                        <span
-                            :class="
-                                stats.goal_met
-                                    ? 'text-[#285ac8]'
-                                    : 'text-gray-500'
-                            "
-                        >
-                            🔥 連続記録 {{ stats.current_streak }}日
-                        </span>
-                        <span class="text-[#285ac8]">
-                            💎 {{ stats.total_xp }} XP
-                        </span>
-                    </div>
-                    <span class="shrink-0 text-gray-500 dark:text-gray-400">
-                        今日 {{ stats.today_xp }} / {{ stats.daily_goal }} XP
-                    </span>
-                </div>
-                <div class="flex items-center gap-3">
-                    <div
-                        class="h-2 flex-1 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800"
-                    >
-                        <div
-                            class="h-full rounded-full bg-[#2864f0] transition-all duration-700"
-                            :style="{
-                                width: `${Math.min(100, (stats.today_xp / Math.max(1, stats.daily_goal)) * 100)}%`,
-                            }"
-                        />
-                    </div>
-                    <span
-                        class="hidden text-xs font-bold text-gray-500 md:inline dark:text-gray-400"
-                    >
-                        {{ stats.today_xp }} / {{ stats.daily_goal }} XP
-                    </span>
-                </div>
-            </div>
-        </div>
-
         <main
             class="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-24 sm:px-6 md:pb-10"
         >
@@ -221,7 +121,7 @@ const isActive = (matches: string[]) =>
                     :key="tab.href"
                     :href="tab.href"
                     :aria-current="isActive(tab.matches) ? 'page' : undefined"
-                    class="flex flex-1 flex-col items-center gap-0.5 py-2 text-xs font-bold transition-colors"
+                    class="flex min-h-14 flex-1 flex-col items-center justify-center gap-1 py-2 text-[11px] font-bold transition-colors"
                     :class="
                         isActive(tab.matches)
                             ? 'text-[#285ac8]'

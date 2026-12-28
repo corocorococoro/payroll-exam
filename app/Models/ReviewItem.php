@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -13,6 +14,16 @@ class ReviewItem extends Model
     public const array INTERVALS = [1 => 1, 2 => 3, 3 => 7, 4 => 14, 5 => 30];
 
     public const int MAX_BOX = 5;
+
+    /** @param Builder<self> $query */
+    public function scopeDueForStudy(Builder $query): void
+    {
+        $query->whereDate('due_date', '<=', today())
+            ->whereHas('question', function (Builder $query): void {
+                /** @var Builder<Question> $query */
+                $query->published();
+            });
+    }
 
     protected function casts(): array
     {

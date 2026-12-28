@@ -37,9 +37,11 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
 <template>
     <div class="mx-auto w-full max-w-4xl">
         <header class="mb-5">
-            <p class="text-xs font-bold tracking-wide text-[#285ac8]">
-                アカウント
-            </p>
+            <Link
+                href="/my-page"
+                class="text-sm font-bold text-blue-700 dark:text-blue-300"
+                >← マイページ</Link
+            >
             <h1
                 class="mt-1 text-2xl font-semibold text-gray-800 dark:text-gray-100"
             >

@@ -27,6 +27,7 @@ type Exam = {
 defineProps<{ exams: Exam[] }>();
 const confirmStart = ref<HTMLDialogElement>();
 const selected = ref<Exam | null>(null);
+const startUnconfirmed = ref(false);
 const duration = ref<'standard' | 'compressed'>('standard');
 async function choose(exam: Exam, mode: 'standard' | 'compressed') {
     selected.value = exam;
@@ -37,18 +38,31 @@ async function choose(exam: Exam, mode: 'standard' | 'compressed') {
 const starting = ref<number | null>(null);
 
 function start(exam: Exam, mode: 'standard' | 'compressed') {
-    if (starting.value !== null) {
+    if (starting.value !== null || startUnconfirmed.value) {
         return;
     }
 
+    // 応答が失われても、開始自体はサーバーで成立している場合がある。
+    function failed() {
+        startUnconfirmed.value = true;
+
+        return false;
+    }
     starting.value = exam.id;
     router.post(
         `/mock-exams/${exam.id}/attempts`,
         { mode },
         {
+            onHttpException: failed,
+            onNetworkError: failed,
+            onCancel: failed,
+            onError: failed,
             onFinish: () => {
                 starting.value = null;
-                confirmStart.value?.close();
+
+                if (!startUnconfirmed.value) {
+                    confirmStart.value?.close();
+                }
             },
         },
     );
@@ -199,7 +213,20 @@ function start(exam: Exam, mode: 'standard' | 'compressed') {
         aria-labelledby="start-title"
         class="m-auto w-[min(92vw,28rem)] rounded-2xl bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-950/50 dark:bg-slate-900 dark:text-white"
     >
-        <div v-if="selected">
+        <div v-if="startUnconfirmed">
+            <h2 id="start-title" class="text-lg font-bold">
+                受験の開始を確認できません
+            </h2>
+            <p role="alert" class="my-3 text-sm leading-6">
+                すでに開始されている場合は、制限時間が進んでいます。通信を確認して一覧を更新し、「途中から再開」があれば選んでください。
+            </p>
+            <a
+                href="/mock-exams"
+                class="block rounded-xl bg-blue-700 py-3 text-center font-semibold text-white"
+                >模試一覧を更新</a
+            >
+        </div>
+        <div v-else-if="selected">
             <p class="text-sm font-semibold text-blue-700 dark:text-blue-300">
                 {{ selected.name }}
             </p>

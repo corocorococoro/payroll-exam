@@ -11,6 +11,7 @@ use App\Http\Controllers\LessonController;
 use App\Http\Controllers\MascotStyleController;
 use App\Http\Controllers\MockExamAttemptController;
 use App\Http\Controllers\MockExamController;
+use App\Http\Controllers\MyPageController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\PayrollLabController;
 use App\Http\Controllers\ReviewController;
@@ -33,6 +34,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('my-page', MyPageController::class)->name('my-page');
     Route::get('dashboard', DashboardController::class)->name('dashboard');
     Route::post('onboarding', [OnboardingController::class, 'update'])->name('onboarding.update');
 

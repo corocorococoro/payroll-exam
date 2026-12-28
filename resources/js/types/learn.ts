@@ -131,32 +131,21 @@ export type ReferenceSheetData = {
     };
 };
 
-export type SkillTreeLesson = {
+export type DrillUnit = {
     id: number;
     name: string;
-    description: string;
-    crown_level: number;
-    question_count: number;
-    session_question_count: number;
-    seen_count: number;
-    mastered_count: number;
-    due_count: number;
-    coverage_percent: number;
-    core_question_count: number;
-    core_seen_count: number;
-    core_mastered_count: number;
-    core_coverage_percent: number;
+    lessons: { id: number; name: string; question_count: number }[];
 };
 
-export type SkillTreeUnit = {
-    id: number;
-    slug: string;
-    name: string;
-    description: string;
-    icon: string;
-    color: string;
-    is_advanced: boolean;
-    lessons: SkillTreeLesson[];
+export type StudyPlan = {
+    kind:
+        'review' | 'guided' | 'check' | 'spaced' | 'exam' | 'mock' | 'waiting';
+    next_action_href: string;
+    next_action_label: string;
+    title: string;
+    detail: string;
+    review_due: number;
+    next_module: { name: string; goal: string; count: number } | null;
 };
 
 export type LessonComplete = {
@@ -200,16 +189,36 @@ export type StudySupport = {
     example: StudyExample | null;
 };
 
-export type StudyInfo = {
+export type LessonInfo = {
+    id: number;
+    name: string;
+    unit_name: string;
+    unit_color: string;
+    description: string;
+    focus_label: string;
+    study_guide: {
+        worked_example?: string | null;
+        why: string;
+        goal: string;
+        key_points: string[];
+        common_traps: string[];
+    };
+};
+
+export type StudyProgress = {
+    answered_ids: number[];
+    correct_count: number;
+    earned_xp: number;
+};
+
+export type StudyInfo = StudyProgress & {
     run_id: string;
     slug: string;
     phase: 'guided' | 'check' | 'spaced';
     method: 'understand' | 'remember' | 'calculate';
     memory_tip: string | null;
     example: StudyExample | null;
-    answered_ids: number[];
-    correct_count: number;
-    earned_xp: number;
+    support_used: boolean;
 };
 
 export type CurriculumModule = {
