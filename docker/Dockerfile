@@ -12,6 +12,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends unzip \
     && rm -rf /var/lib/apt/lists/*
 
+# The bundled installer enables phpser on phpredis 6.4.0 without its headers.
 RUN install-php-extensions \
     bcmath \
     gd \
@@ -19,7 +20,7 @@ RUN install-php-extensions \
     opcache \
     pcntl \
     pdo_pgsql \
-    redis \
+    redis-6.3.0 \
     zip
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
