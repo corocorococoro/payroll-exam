@@ -2,13 +2,13 @@
 
 [README](../README.md) · [開発ガイド](development.md)
 
-利用者に案内するURLは **[ChatGPT Sites](https://kyuyo-study.crcrccr3.chatgpt.site/)** です。GitHubの `main` 更新で[自動チェック](../.github/workflows/tests.yml)とRailwayへの自動デプロイが動きます。Sitesへの公開は別途行います。文書だけの変更ならアプリの再公開は不要です。
+公開先は **[ChatGPT Sites](https://kyuyo-study.crcrccr3.chatgpt.site/)** のみです。GitHub の `main` を更新すると[自動チェック](../.github/workflows/tests.yml)が動きます。Sites には自動反映されません。文書だけの変更なら再公開は不要です。
 
 ## アプリや教材を公開する
 
 1. 対象コミットで `npm ci`、`npm run check`、`npm audit --audit-level=high` を実行します。`npm run preview` で動作を確認します。
 2. 既存のSitesプロジェクトに対象版のソースと教材を反映します。Sites側の `.openai/hosting.json` は維持し、`npm ci` と `npm run build` を実行します。
-3. `dist/` を配信対象にして、同じURL・公開範囲で保存し、公開します。URLが変わると利用者の記録は引き継がれません。
+3. `dist/` を配信対象にして、既存のURLのまま全公開します。別のサイトを作ると、利用者は元のブラウザにある学習記録をそのまま使えません。
 
 ## 公開後の確認
 
@@ -20,4 +20,4 @@
 
 ## 不具合が出たら
 
-問題が起きた公開先で、直前の動作確認済みの版を同じURLに戻します。保存形式や教材IDに互換性がない場合は、最新の記録を読める修正版を優先します。GitHubには履歴を残して修正を反映します。
+Sites の同じプロジェクトで、直前の動作確認済みの版を再公開します。保存形式や教材IDに互換性がない場合は、最新の記録を読める修正版を優先します。GitHubには履歴を残して修正を反映します。
