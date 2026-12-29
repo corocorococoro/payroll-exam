@@ -1,0 +1,539 @@
+{
+  "sections": [
+    {
+      "slug": "stage1",
+      "name": "給与明細を読み、締日を確かめる"
+    },
+    {
+      "slug": "stage2",
+      "name": "勤怠を確定し、支給額を出す"
+    },
+    {
+      "slug": "stage3",
+      "name": "加入を判定し、保険料を決める"
+    },
+    {
+      "slug": "stage4",
+      "name": "税額表を読み、手取りを確定する"
+    },
+    {
+      "slug": "stage5",
+      "name": "賞与と月末の確認"
+    }
+  ],
+  "modules": [
+    {
+      "slug": "step-01",
+      "name": "給与明細の3つの欄",
+      "section": "stage1",
+      "memory_tip": "勤怠は時間や日数、支給と控除は金額です。最後に振込額まで確かめます。",
+      "objectives": [
+        1,
+        5,
+        9
+      ],
+      "question_source_ids": [
+        "q-0267",
+        "q-0268",
+        "q-0269",
+        "q-0717",
+        "drill-01"
+      ]
+    },
+    {
+      "slug": "step-02",
+      "name": "締日から支払日まで",
+      "section": "stage1",
+      "memory_tip": "月をまたぐときは、期間の初日・末日と支払日を別々に書き出します。",
+      "objectives": [
+        1,
+        20
+      ],
+      "question_source_ids": [
+        "q-0263",
+        "q-0264",
+        "q-0258",
+        "q-0335",
+        "drill-02"
+      ]
+    },
+    {
+      "slug": "step-03",
+      "name": "賃金の支払いと控除の根拠",
+      "section": "stage1",
+      "memory_tip": "手当の名称より支給の目的を見ます。天引きには法令や協定等の根拠が必要です。",
+      "objectives": [
+        5,
+        9,
+        20
+      ],
+      "question_source_ids": [
+        "q-0292",
+        "q-0312",
+        "q-0323",
+        "q-0317",
+        "q-0332",
+        "drill-03"
+      ]
+    },
+    {
+      "slug": "step-04",
+      "name": "契約と就業規則の確認",
+      "section": "stage1",
+      "memory_tip": "契約・就業規則と法定の最低基準をそれぞれ比較します。",
+      "objectives": [
+        21,
+        22
+      ],
+      "question_source_ids": [
+        "q-0026",
+        "q-0029",
+        "q-0027",
+        "q-0017",
+        "drill-04"
+      ]
+    },
+    {
+      "slug": "step-05",
+      "name": "個人番号と賃金台帳",
+      "section": "stage1",
+      "memory_tip": "何のために集める情報か、誰がいつまで扱えるかを確認します。",
+      "objectives": [
+        23,
+        1
+      ],
+      "question_source_ids": [
+        "q-0261",
+        "q-0337",
+        "q-0338",
+        "q-0262",
+        "drill-05"
+      ]
+    },
+    {
+      "slug": "step-06",
+      "name": "打刻と休憩の判定",
+      "section": "stage2",
+      "memory_tip": "拘束時間から自由に使えた休憩だけを引き、所定時間と法定時間を分けます。",
+      "objectives": [
+        1,
+        2
+      ],
+      "question_source_ids": [
+        "q-0035",
+        "q-0039",
+        "q-0041",
+        "q-0340",
+        "drill-06"
+      ]
+    },
+    {
+      "slug": "step-07",
+      "name": "休日と時間外の切り分け",
+      "section": "stage2",
+      "memory_tip": "法定休日かを先に確認し、ほかの日は日単位と週単位の超過を重複なく集計します。",
+      "objectives": [
+        2,
+        6
+      ],
+      "question_source_ids": [
+        "q-0037",
+        "q-0071",
+        "q-0179",
+        "q-0210",
+        "drill-07"
+      ]
+    },
+    {
+      "slug": "step-08",
+      "name": "36協定と時間外上限",
+      "section": "stage2",
+      "memory_tip": "原則の上限と特別条項の上限を分けます。休日労働を合算するかにも注意します。",
+      "objectives": [
+        2,
+        21
+      ],
+      "question_source_ids": [
+        "q-0114",
+        "q-0116",
+        "q-0119",
+        "q-0120",
+        "drill-08"
+      ]
+    },
+    {
+      "slug": "step-09",
+      "name": "年休の付与と取得日数",
+      "section": "stage2",
+      "memory_tip": "付与日数は勤続期間・出勤率・勤務日数、取得義務は当年の付与日数から判断します。",
+      "objectives": [
+        3
+      ],
+      "question_source_ids": [
+        "q-0084",
+        "q-0091",
+        "q-0142",
+        "q-0094",
+        "q-0101",
+        "drill-09"
+      ]
+    },
+    {
+      "slug": "step-10",
+      "name": "産休・育休と保険料",
+      "section": "stage2",
+      "memory_tip": "休業の種類と期間、申出の有無を整理し、月額保険料と賞与分を分けます。",
+      "objectives": [
+        4,
+        10
+      ],
+      "question_source_ids": [
+        "q-0047",
+        "q-0050",
+        "q-0511",
+        "q-0794",
+        "q-0792",
+        "drill-10"
+      ]
+    },
+    {
+      "slug": "step-11",
+      "name": "割増計算の基礎と時間単価",
+      "section": "stage2",
+      "memory_tip": "対象賃金に含める手当を確認してから、月平均所定労働時間で割ります。",
+      "objectives": [
+        5,
+        6
+      ],
+      "question_source_ids": [
+        "q-0176",
+        "q-0162",
+        "q-0177",
+        "q-0227",
+        "apply-11",
+        "drill-11"
+      ]
+    },
+    {
+      "slug": "step-12",
+      "name": "割増率の重なりと端数",
+      "section": "stage2",
+      "memory_tip": "通常賃金を含むか、割増部分だけかを読み分けます。日ごとの切り捨てはしません。",
+      "objectives": [
+        6
+      ],
+      "question_source_ids": [
+        "q-0182",
+        "q-0178",
+        "q-0192",
+        "q-0224",
+        "apply-12",
+        "drill-12"
+      ]
+    },
+    {
+      "slug": "step-13",
+      "name": "欠勤控除・減給と休業手当",
+      "section": "stage2",
+      "memory_tip": "本人の欠勤、懲戒、会社都合の休業は別々の処理です。",
+      "objectives": [
+        7,
+        21
+      ],
+      "question_source_ids": [
+        "q-0832",
+        "q-0240",
+        "q-0257",
+        "q-0284",
+        "q-0288",
+        "drill-13"
+      ]
+    },
+    {
+      "slug": "step-14",
+      "name": "加入先と資格取得の確認",
+      "section": "stage3",
+      "memory_tip": "事業所の適用を確認し、本人が通常の労働者の4分の3以上かを判定します。",
+      "objectives": [
+        24,
+        25,
+        26
+      ],
+      "question_source_ids": [
+        "q-0456",
+        "q-0612",
+        "q-0654",
+        "q-0532",
+        "apply-14",
+        "drill-14"
+      ]
+    },
+    {
+      "slug": "step-15",
+      "name": "入退社と控除月のずれ",
+      "section": "stage3",
+      "memory_tip": "資格取得日と喪失日を暦に置き、何月分をいつ控除するかを分けます。",
+      "objectives": [
+        10,
+        24
+      ],
+      "question_source_ids": [
+        "q-0487",
+        "q-0488",
+        "q-0489",
+        "q-0759",
+        "drill-15"
+      ]
+    },
+    {
+      "slug": "step-16",
+      "name": "健康保険・扶養と給付",
+      "section": "stage3",
+      "memory_tip": "家族の生計維持関係と年齢を確認します。業務災害か私傷病かでも給付が変わります。",
+      "objectives": [
+        25,
+        28
+      ],
+      "question_source_ids": [
+        "q-0629",
+        "q-0507",
+        "q-0453",
+        "q-0611",
+        "drill-16"
+      ]
+    },
+    {
+      "slug": "step-17",
+      "name": "介護保険と厚生年金",
+      "section": "stage3",
+      "memory_tip": "年齢の到達日は誕生日の前日。対象月と給与から控除する月を区別します。",
+      "objectives": [
+        26,
+        10
+      ],
+      "question_source_ids": [
+        "q-0589",
+        "q-0459",
+        "q-0319",
+        "q-0577",
+        "drill-17"
+      ]
+    },
+    {
+      "slug": "step-18",
+      "name": "報酬の範囲と標準報酬月額",
+      "section": "stage3",
+      "memory_tip": "現金・現物の労働の対価と実費精算を区別し、保険別の等級表を見ます。",
+      "objectives": [
+        13
+      ],
+      "question_source_ids": [
+        "q-0491",
+        "q-0835",
+        "q-0469",
+        "q-0834",
+        "drill-18"
+      ]
+    },
+    {
+      "slug": "step-19",
+      "name": "入社時の見込みと定時決定",
+      "section": "stage3",
+      "memory_tip": "入社時は見込額、定時決定は対象期間に支払われた報酬と支払基礎日数を使います。",
+      "objectives": [
+        14,
+        15
+      ],
+      "question_source_ids": [
+        "q-0651",
+        "q-0652",
+        "q-0462",
+        "q-0463",
+        "q-0550",
+        "drill-19"
+      ]
+    },
+    {
+      "slug": "step-20",
+      "name": "固定給変更と随時改定",
+      "section": "stage3",
+      "memory_tip": "固定的賃金の変動を起点に、3か月の日数・等級差・変動の方向を確認します。",
+      "objectives": [
+        16
+      ],
+      "question_source_ids": [
+        "q-0642",
+        "q-0505",
+        "q-0528",
+        "q-0770",
+        "drill-20"
+      ]
+    },
+    {
+      "slug": "step-21",
+      "name": "月額保険料の本人負担",
+      "section": "stage3",
+      "memory_tip": "標準報酬月額に本人側の率を掛けます。支援金と事業主だけの拠出金を混同しないようにします。",
+      "objectives": [
+        10,
+        26
+      ],
+      "question_source_ids": [
+        "q-0481",
+        "q-0564",
+        "q-0483",
+        "q-0831",
+        "drill-21"
+      ]
+    },
+    {
+      "slug": "step-22",
+      "name": "雇用保険と労災保険",
+      "section": "stage3",
+      "memory_tip": "労働者と事業主の負担を別々に考えます。雇用保険は支給する賃金が基礎です。",
+      "objectives": [
+        27,
+        28
+      ],
+      "question_source_ids": [
+        "q-0559",
+        "q-0333",
+        "q-0681",
+        "q-0682",
+        "apply-22",
+        "drill-22"
+      ]
+    },
+    {
+      "slug": "step-23",
+      "name": "年度更新と年間予定",
+      "section": "stage3",
+      "memory_tip": "前年度の精算と当年度の見込みを区別し、算定基礎届とは別に管理します。",
+      "objectives": [
+        17
+      ],
+      "question_source_ids": [
+        "q-0259",
+        "q-0673",
+        "drill-23"
+      ]
+    },
+    {
+      "slug": "step-24",
+      "name": "課税給与と非課税通勤費",
+      "section": "stage4",
+      "memory_tip": "交通手段と距離を確認し、限度額を超えた部分だけを課税に戻します。",
+      "objectives": [
+        8,
+        11
+      ],
+      "question_source_ids": [
+        "q-0406",
+        "q-0412",
+        "q-0252",
+        "q-0249",
+        "q-0687",
+        "drill-24"
+      ]
+    },
+    {
+      "slug": "step-25",
+      "name": "扶養控除等申告書と税額表",
+      "section": "stage4",
+      "memory_tip": "支給周期で表を決め、申告書の提出先で甲・乙を、申告内容で人数を決めます。",
+      "objectives": [
+        11
+      ],
+      "question_source_ids": [
+        "q-0387",
+        "q-0392",
+        "q-0393",
+        "q-0350",
+        "q-0354",
+        "drill-25"
+      ]
+    },
+    {
+      "slug": "step-26",
+      "name": "月額表の行と列を選ぶ",
+      "section": "stage4",
+      "memory_tip": "課税支給額から本人負担の社会保険料等を引き、下限以上・上限未満の行を読みます。",
+      "objectives": [
+        11
+      ],
+      "question_source_ids": [
+        "q-0390",
+        "q-0391",
+        "q-0675",
+        "drill-26"
+      ]
+    },
+    {
+      "slug": "step-27",
+      "name": "住民税の通知と異動",
+      "section": "stage4",
+      "memory_tip": "自治体の通知で何月からいくら引くかを確認し、納入日と異動時の処理を分けます。",
+      "objectives": [
+        12
+      ],
+      "question_source_ids": [
+        "q-0419",
+        "q-0272",
+        "q-0400",
+        "q-0368",
+        "q-0429",
+        "drill-27"
+      ]
+    },
+    {
+      "slug": "step-28",
+      "name": "給与明細と振込額の検算",
+      "section": "stage4",
+      "memory_tip": "総支給額に非課税支給を含めたか、控除と経費精算を混同していないかを点検します。",
+      "objectives": [
+        5,
+        9
+      ],
+      "question_source_ids": [
+        "q-0694",
+        "q-0724",
+        "q-0725",
+        "q-0830",
+        "drill-28"
+      ]
+    },
+    {
+      "slug": "step-29",
+      "name": "賞与の届出と社会保険料",
+      "section": "stage5",
+      "memory_tip": "支給回数を確認し、標準賞与額の千円未満と、保険別の上限に注意します。",
+      "objectives": [
+        18
+      ],
+      "question_source_ids": [
+        "q-0472",
+        "q-0626",
+        "q-0811",
+        "q-0786",
+        "q-0779",
+        "drill-29"
+      ]
+    },
+    {
+      "slug": "step-30",
+      "name": "賞与の源泉徴収と差引額",
+      "section": "stage5",
+      "memory_tip": "前月給与で率を決め、今回の賞与から社会保険料等を引いた額に掛けます。",
+      "objectives": [
+        19
+      ],
+      "question_source_ids": [
+        "q-0394",
+        "q-0818",
+        "q-0802",
+        "q-0797",
+        "drill-30"
+      ]
+    }
+  ]
+}

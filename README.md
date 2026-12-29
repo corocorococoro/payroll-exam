@@ -1,91 +1,46 @@
+<img src="public/apple-touch-icon.png" alt="きゅーちゃん" width="96" align="right" />
+
 # きゅーよ！
 
-給与計算実務能力検定2級の2026年11月試験に向けた学習Webアプリです。短いレッスン、間隔反復、デイリー目標、公式公開仕様に合わせた診断模試を一つの学習ループにまとめています。
+給与明細を読むところから、振込前の照合、納付担当への引き継ぎまで。架空の会社の資料で給与実務を練習し、給与計算実務能力検定2級の模試で力を試せる学習アプリです。
 
-> 2026-09-06、個別監査済み567問の公開反映を承認しました。公式教材本文との網羅性と実学習者の効果は未検証です。公開承認と合格・網羅性の保証を区別しています。既存DBの再構築は行わず、通常の同期を使ってください。[監査記録と公開判断](docs/audit/2026-09-05/README.md) を参照してください。
+**[きゅーよ！を開く](https://kyuyo-study.crcrccr3.chatgpt.site/)**　[使い方とバックアップ](docs/guide.md)　[教材と出典](docs/content.md)
 
-## 主な機能
+## まずは5問
 
-- 労働法・給与・税・社会保険・実務計算のスキルツリー
-- 1回最大10問のサーバー発行レッスンとサーバー側採点
-- 初回正解も忘却前に再出題するLeitner方式の復習キュー
-- 2級学習向けに再監査中の567問（通常学習447問＋初見模試用120問）
-- 通常学習の合格コア185問を優先する1日最大10問の新規学習目標
-- 40問・120分・100点満点、問題重複なし・全5単元を含む模擬試験3セット
-- 未見の問題で受けた初回120分の別模試2回を使う合格圏判定（各70点、平均80点、計算・単元別下限あり）
-- XP、ストリーク、デイリークエスト、リーグ、バッジ
-- 2026年度の料率・税額表をまとめた資料集
-- Filamentによる問題・レッスン・資料集の管理画面
-- PWA対応、Google OAuth対応（認証情報設定時のみ表示）
+ホームの「学習をはじめる」から、明細の勤怠・支給・控除を読み、振込額が合っているか確かめます。ログインは不要です。途中で閉じても、同じブラウザから続きを開けます。
 
-全567問を一つの正本で管理します。初見性を守るため模試採用120問は通常レッスンへ事前配信せず、その模試の採点後に復習・弱点レッスンへ解放します。各問の解答後には論点別の関連する公式資料を表示します。自動検証の範囲と一次資料は [docs/content-sources.md](docs/content-sources.md)、定期改訂の手順は [docs/content-review-policy.md](docs/content-review-policy.md) を参照してください。
+| やりたいこと | コース | 内容 |
+| --- | --- | --- |
+| 計算の根拠を知る | [学ぶ](https://kyuyo-study.crcrccr3.chatgpt.site/#learn) | 30単元・160問。最後の1問は自分で数字を入力 |
+| 給与を締める練習をする | [実務](https://kyuyo-study.crcrccr3.chatgpt.site/#lab) | 基本16章・月次4ケース・総合実技で70問 |
+| 試験時間内に解く | [模試](https://kyuyo-study.crcrccr3.chatgpt.site/#exam) | 専用問題120問。各回40問・120分、70点が合格の目安 |
 
-## ローカル起動
+全350問の非公式教材です。教材基準日は **2026年9月1日** です。受験回の法令基準日や改正点は[検定実施団体の案内](https://fos.or.jp/shikaku/pc2/)と公式教材で確認してください。実際の給与計算や支払承認には使えません。
 
-Docker Desktopが必要です。
+### スマートフォンで使う
 
-```bash
-cp .env.example .env
-docker compose up -d --build
-docker compose exec app php artisan key:generate
-docker compose exec app php artisan migrate --seed
+iPhoneはSafariで開き、共有メニューの「ホーム画面に追加」を選びます。「記録」に「オフライン利用可」と表示されたら、通信がない場所でも学習できます。出典の閲覧には通信が必要です。
+
+**記録は端末のブラウザに保存されます。** 端末・ブラウザ・公開URLを変える前に、「記録」からバックアップを保存してください。ホーム画面版とブラウザ版でも記録が分かれることがあります。
+
+## 開発する
+
+Vue 3、TypeScript、Viteで構成した静的なWebアプリです。Node.js 22系の最新版とnpmを使います。環境変数や外部DBの設定は不要です。
+
+```sh
+npm ci
+npm run dev
 ```
 
-- アプリ: http://localhost:8000
-- Mailpit: http://localhost:8025
-- PostgreSQL: `localhost:5433`
+| コマンド | 用途 |
+| --- | --- |
+| `npm test` | 教材・採点・再開・画面描画・アイコンをテスト |
+| `npm run check` | テスト、型検査、本番ビルド、配信ファイルと文書リンクの確認 |
+| `npm run preview` | ビルド済みの `dist/` をローカルで配信 |
 
-ローカル環境ではログイン画面の「開発用ログイン」から動作確認できます。
+開発の基準はこのリポジトリの `main` です。ChatGPT Sitesへの公開は別の手順です。ビルド結果のうち配信するのは `dist/` の中身だけです。
 
-## 品質チェック
-
-```bash
-docker compose exec -T app composer test
-npm run lint:check
-npm run format:check
-npm run types:check
-npm run build
-```
-
-PHP側の品質ゲートにはPint、PHPStan、Pestが含まれます。計算問題は構造化した `calc_params` から正答を再計算し、シード値と一致することをテストしています。
-
-本番起動時の `content:sync` は問題データのリリースハッシュが変わった時だけ正本を同期します。同じリリースのコンテナ再起動では、管理画面で更新した再確認予定日・メモを保持します。再確認日の超過は編集者向け通知で、出題・同期・本番起動を停止しません。未承認や内容・根拠の不一致は引き続き停止します。問題内容の版が上がった場合、その問題の旧版で得た習熟判定は無効となり即日復習へ戻ります。開始済み・採点済みの模試は開始時スナップショットを使うため、改訂後も表示と得点が変わりません。問題本文・正答の恒久変更は `database/seeders/data` の正本にも反映してください。
-
-## Railwayへのデプロイ
-
-`railway.toml` とマルチステージDockerfileを同梱しています。アプリサービスにPostgreSQLを接続し、次の環境変数を設定してください。
-
-公開環境: https://payroll-exam-production.up.railway.app
-
-```text
-APP_ENV=production
-APP_DEBUG=false
-APP_KEY=base64:...
-APP_URL=https://your-domain.example
-DB_CONNECTION=pgsql
-DATABASE_URL=${{Postgres.DATABASE_URL}}
-SESSION_DRIVER=database
-CACHE_STORE=database
-QUEUE_CONNECTION=database
-MAIL_MAILER=log
-```
-
-Googleログインには `GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET`、`GOOGLE_REDIRECT_URI` を設定します。未設定の場合はログイン画面に表示されません。
-
-本番メール配送はバックログです。配送プロバイダーと送信ドメイン認証を整備するまでは `MAIL_MAILER=log` を維持し、外部へメールを送信しません。詳細は [plan.md](plan.md#バックログ) を参照してください。
-
-## 技術構成
-
-- Laravel 13 / PHP 8.4 / FrankenPHP
-- Inertia 3 / Vue 3 / TypeScript / Tailwind CSS 4
-- PostgreSQL / Redis
-- Filament 5
-- Pest / PHPStan / Pint / ESLint / Prettier / vue-tsc
-
-### PHPセキュリティ更新（2026-10-22）
-
-CVE-2026-109618 / CVE-2026-109619対策として、PHP 8.4.27入りのFrankenPHP公式イメージをdigestで固定しています。CLIとFrankenPHP双方の実バージョンをビルド時・起動前に検査し、未修正PHPでは起動しません。`session.upload_progress.enabled=0` は補助対策です。
-
-ローカルのapp・queue・schedulerも `docker compose build --pull` と `docker compose up -d --force-recreate app queue scheduler` で更新してください。本番はmainのデプロイがSUCCESSになり、起動ログに両方の `Verified PHP 8.4.27` が出ることを確認してください。古いイメージの再起動では修正されません。将来の更新ではdigestとCIのPHPバージョンも更新します。
-
-公式情報: https://www.php.net/archive/2026.php
+- [画面・採点・端末保存の仕組み](docs/development.md)
+- [教材の構成・年度更新・検証範囲](docs/content.md)
+- [公開・実機確認・復旧](docs/release.md)
